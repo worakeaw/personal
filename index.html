@@ -479,16 +479,16 @@
       aspect-ratio: 4 / 3;
       border-radius: 14px;
       overflow: hidden;
-      background: var(--paper-soft);
+      background: var(--paper);
       border: 1px solid var(--hairline);
     }
 
     .story-plate img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
-      transition: transform 0.65s var(--ease-out), object-position 0.65s var(--ease-out);
+      mix-blend-mode: multiply;
     }
 
     .story-plate.fade-in img {
@@ -686,7 +686,7 @@
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--hairline);
-      background: var(--paper-soft);
+      background: var(--paper);
       margin-bottom: 16px;
       position: relative;
       flex-shrink: 0;
@@ -695,9 +695,10 @@
     .q-scene-peek img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       object-position: 50% 50%;
       display: block;
+      mix-blend-mode: multiply;
     }
 
     .q-question {
@@ -1604,7 +1605,7 @@
 
         <div class="story-body" id="storyContent">
           <div class="story-plate" id="storyFrame">
-            <img id="storyImg" src="images/act1.jpg" alt="ภาพประกอบเนื้อเรื่อง" />
+            <img id="storyImg" src="images/story/story-1-1.gif" alt="ภาพประกอบเนื้อเรื่อง" />
           </div>
           <div class="story-caption" id="storyCaption"></div>
           <p class="story-prose" id="storyText"></p>
@@ -1630,7 +1631,7 @@
 
           <div class="q-stage" id="qStage">
             <div class="q-scene-peek" id="questionFrame">
-              <img id="questionImg" src="images/act1.jpg" alt="ฉากประกอบคำถาม" />
+              <img id="questionImg" src="images/questions/q-1.png" alt="ฉากประกอบคำถาม" />
             </div>
 
             <h2 class="q-question" id="questionText"></h2>
@@ -1836,8 +1837,17 @@
       imgEl.src = src;
     }
 
-    // โหลดภาพทั้ง 3 องก์ไว้ล่วงหน้าเพื่อไม่ให้กระพริบตอนเปลี่ยนข้อ
-    ['images/act1.jpg', 'images/act2.jpg', 'images/act3.jpg'].forEach(src => {
+    // โหลดไฟล์ GIF เนื้อเรื่องไว้ล่วงหน้าเพื่อไม่ให้สะดุดตอนเปิดหน้า
+    [
+      'images/story/story-1-1.gif',
+      'images/story/story-1-2.gif',
+      'images/story/story-1-3.gif',
+      'images/story/story-2-1.gif',
+      'images/story/Wave.gif',
+      'images/story/story-3-1.gif',
+      'images/story/story-3-2.gif',
+      'images/story/Bed.gif'
+    ].forEach(src => {
       const pre = new Image();
       pre.src = src;
     });
@@ -1846,9 +1856,9 @@
        ธีมสีประจำ 3 องก์ (อ้างอิงโทนสีจริงของโลโก้ INNER CHILD 29)
     ===================================================== */
     const actThemes = {
-      1: { color: '#0D47E8', wash: '#EBF1FF', image: 'images/act1.jpg' },
-      2: { color: '#F25C19', wash: '#FFF0E8', image: 'images/act2.jpg' },
-      3: { color: '#D9488C', wash: '#FEEBF4', image: 'images/act3.jpg' }
+      1: { color: '#0D47E8', wash: '#EBF1FF' },
+      2: { color: '#F25C19', wash: '#FFF0E8' },
+      3: { color: '#D9488C', wash: '#FEEBF4' }
     };
 
     function applyActTheme(actNo) {
@@ -1858,7 +1868,7 @@
     }
 
     /* =====================================================
-       1. เนื้อเรื่องคั่นแต่ละองก์ (Story Chapters)
+       1. เนื้อเรื่องคั่นแต่ละองก์ (Story Chapters — ใช้ไฟล์ GIF ทั้งหมด)
     ===================================================== */
     const storyChapters = {
       act1: {
@@ -1867,23 +1877,17 @@
         nextQIdx: 0,
         slides: [
           {
-            image: 'images/act1.jpg',
-            focus: '16% 62%',
-            zoom: 1.14,
+            image: 'images/story/story-1-1.gif',
             caption: 'คืนก่อนย้ายไปเรียนมหาวิทยาลัย',
             text: 'คุณกำลังเก็บของในห้องนอนเพื่อเตรียมย้ายไปเรียนมหาวิทยาลัย\nรอบห้องมีกระเป๋าและกล่องลังวางอยู่'
           },
           {
-            image: 'images/act1.jpg',
-            focus: '62% 45%',
-            zoom: 1.16,
+            image: 'images/story/story-1-2.gif',
             caption: 'ใต้เตียง',
             text: 'ระหว่างจัดของ คุณเห็นบางอย่างอยู่ใต้เตียง'
           },
           {
-            image: 'images/act1.jpg',
-            focus: '50% 50%',
-            zoom: 1,
+            image: 'images/story/story-1-3.gif',
             caption: 'กล่องไม้เก่า',
             text: 'คุณลองลากมันออกมา แล้วเจอกล่องไม้เก่า ๆ ใบหนึ่ง'
           }
@@ -1895,9 +1899,7 @@
         nextQIdx: 6,
         slides: [
           {
-            image: 'images/act2.jpg',
-            focus: '50% 48%',
-            zoom: 1,
+            image: 'images/story/story-2-1.gif',
             caption: 'ความฝัน',
             text: 'คุณเผลอหลับไป แล้วฝันถึงเพื่อนในวัยเด็ก'
           }
@@ -1906,14 +1908,12 @@
       act2_doll: {
         actNo: 2,
         actLabel: 'องก์ที่ 2 The Childhood',
-        nextQIdx: 7,
+        nextQIdx: 8,
         slides: [
           {
-            image: 'images/act2.jpg',
-            focus: '52% 42%',
-            zoom: 1.16,
+            image: 'images/story/Wave.gif',
             caption: 'ตุ๊กตาตัวโปรด',
-            text: 'ตอนที่กำลังเล่นด้วยกัน คุณพบว่าพอแตะตุ๊กตาตัวโปรด มันขยับได้'
+            text: 'ระหว่างที่กำลังเล่นด้วยกัน คุณพบว่าพอแตะตุ๊กตาตัวโปรด มันขยับได้'
           }
         ]
       },
@@ -1923,9 +1923,7 @@
         nextQIdx: 16,
         slides: [
           {
-            image: 'images/act3.jpg',
-            focus: '18% 28%',
-            zoom: 1.15,
+            image: 'images/story/story-3-1.gif',
             caption: 'เสียงเรียกในความฝัน',
             text: 'คุณได้ยินเสียงแม่เรียกให้ตื่นดังแว่วเข้ามา\nเวลาในความฝันใกล้จะหมดลงแล้ว'
           }
@@ -1937,18 +1935,14 @@
         nextQIdx: 20,
         slides: [
           {
-            image: 'images/act3.jpg',
-            focus: '50% 50%',
-            zoom: 1,
+            image: 'images/story/story-3-2.gif',
             caption: 'หลังตื่นนอน',
-            text: 'คุณตื่นขึ้นมาในห้องนอน แล้วนึกถึงความฝันเมื่อครู่'
+            text: 'คุณตื่นขึ้นมาในห้องนอน แล้วหวนนึกถึงความฝันเมื่อครู่'
           },
           {
-            image: 'images/act3.jpg',
-            focus: '66% 48%',
-            zoom: 1.22,
+            image: 'images/story/Bed.gif',
             caption: 'ข้างเตียง',
-            text: 'คุณกำลังจะลุกจากเตียง แต่เห็นตุ๊กตาตัวโปรดขยับเล็กน้อย'
+            text: 'คุณกำลังจะลุกจากเตียง แต่สังเกตเห็นตุ๊กตาตัวโปรดของคุณขยับเล็กน้อย'
           }
         ]
       }
@@ -1956,50 +1950,51 @@
 
     const interludeBeforeQIdx = {
       6: 'act2_dream',
-      7: 'act2_doll',
+      8: 'act2_doll',
       16: 'act3_call',
       20: 'act3_awake'
     };
 
     /* =====================================================
-       2. ตารางคะแนน 21 ข้อ × 4 ตัวเลือก (H, T, A, M, P, R, Y ครบแบบละ 12)
+       2. ตารางคะแนน 21 ข้อ × 4 ตัวเลือก (จัดลำดับใหม่ตามเนื้อเรื่อง ครบแบบละ 12)
     ===================================================== */
     const scoringKey = {
-      1: { A: 'H', B: 'T', C: 'A', D: 'M' },
-      2: { A: 'T', B: 'A', C: 'M', D: 'P' },
-      3: { A: 'A', B: 'M', C: 'P', D: 'R' },
-      4: { A: 'M', B: 'P', C: 'R', D: 'Y' },
-      5: { A: 'P', B: 'R', C: 'T', D: 'H' },
-      6: { A: 'R', B: 'Y', C: 'H', D: 'T' },
-      7: { A: 'Y', B: 'H', C: 'T', D: 'A' },
+      1:  { A: 'H', B: 'T', C: 'A', D: 'M' },
+      2:  { A: 'T', B: 'A', C: 'M', D: 'P' },
+      3:  { A: 'A', B: 'M', C: 'P', D: 'R' },
+      4:  { A: 'M', B: 'P', C: 'R', D: 'Y' },
+      5:  { A: 'P', B: 'R', C: 'T', D: 'H' },
+      6:  { A: 'R', B: 'Y', C: 'H', D: 'Y' },
 
-      8: { A: 'H', B: 'T', C: 'A', D: 'M' },
-      9: { A: 'T', B: 'A', C: 'M', D: 'P' },
-      10: { A: 'A', B: 'M', C: 'P', D: 'R' },
-      11: { A: 'M', B: 'P', C: 'R', D: 'Y' },
-      12: { A: 'P', B: 'R', C: 'Y', D: 'H' },
-      13: { A: 'R', B: 'Y', C: 'H', D: 'T' },
-      14: { A: 'Y', B: 'H', C: 'T', D: 'A' },
+      7:  { A: 'R', B: 'Y', C: 'H', D: 'T' },
+      8:  { A: 'Y', B: 'H', C: 'T', D: 'A' },
+      9:  { A: 'H', B: 'T', C: 'A', D: 'M' },
+      10: { A: 'T', B: 'A', C: 'M', D: 'P' },
+      11: { A: 'T', B: 'A', C: 'M', D: 'P' },
+      12: { A: 'A', B: 'M', C: 'P', D: 'R' },
+      13: { A: 'M', B: 'P', C: 'R', D: 'Y' },
+      14: { A: 'P', B: 'R', C: 'Y', D: 'H' },
+      15: { A: 'R', B: 'Y', C: 'H', D: 'T' },
+      16: { A: 'Y', B: 'H', C: 'T', D: 'A' },
 
-      15: { A: 'H', B: 'T', C: 'A', D: 'M' },
-      16: { A: 'T', B: 'A', C: 'M', D: 'P' },
-      17: { A: 'A', B: 'M', C: 'P', D: 'R' },
-      18: { A: 'M', B: 'P', C: 'R', D: 'Y' },
-      19: { A: 'P', B: 'R', C: 'Y', D: 'H' },
-      20: { A: 'R', B: 'Y', C: 'H', D: 'Y' },
+      17: { A: 'H', B: 'T', C: 'A', D: 'M' },
+      18: { A: 'A', B: 'M', C: 'P', D: 'R' },
+      19: { A: 'M', B: 'P', C: 'R', D: 'Y' },
+      20: { A: 'P', B: 'R', C: 'Y', D: 'H' },
       21: { A: 'Y', B: 'H', C: 'T', D: 'A' }
     };
 
     const priorityOrder = ['H', 'T', 'A', 'M', 'P', 'R', 'Y'];
 
     /* =====================================================
-       3. คำถามทั้ง 21 ข้อ (ใช้ภาพวาดมือจริงประจำองก์ พร้อมเลื่อนจุดโฟกัสให้รับกับฉาก)
+       3. คำถามทั้ง 21 ข้อ (เรียงลำดับเหตุการณ์ตามเนื้อเรื่องทั้ง 3 องก์)
     ===================================================== */
     const questions = [
-      // องก์ที่ 1 — THE DISCOVERY
+      // องก์ที่ 1 — THE DISCOVERY (ตื่นอยู่: เก็บของ -> เจอกล่องไม้ -> ดูของเก่า -> ก่อนเผลอหลับ)
       {
-        id: 1, actNo: 1, crop: '58% 60%',
+        id: 1, actNo: 1,
         scene: 'องก์ที่ 1 The Discovery',
+        image: 'images/questions/q-1.png',
         text: 'เมื่อพบกล่องไม้เก่า ๆ ที่ซ่อนอยู่ใต้เตียง คุณจะทำอย่างไร?',
         choices: {
           A: 'นึกถึงช่วงเวลาที่เคยใช้สิ่งของเหล่านี้ร่วมกับคนสำคัญ',
@@ -2009,8 +2004,9 @@
         }
       },
       {
-        id: 2, actNo: 1, crop: '55% 48%',
+        id: 2, actNo: 1,
         scene: 'องก์ที่ 1 The Discovery',
+        image: null, // ยังไม่มีไฟล์ 2.png ในไดรฟ์
         text: 'เมื่อพบตุ๊กตาตัวโปรดและของเล่นเก่ามากมาย คุณจะสนใจสิ่งใดเป็นพิเศษ?',
         choices: {
           A: 'สำรวจรอยเย็บและรายละเอียดเล็ก ๆ บนตุ๊กตา',
@@ -2020,8 +2016,9 @@
         }
       },
       {
-        id: 3, actNo: 1, crop: '75% 56%',
+        id: 3, actNo: 1,
         scene: 'องก์ที่ 1 The Discovery',
+        image: 'images/questions/q-3.png',
         text: 'เมื่อพบรูปถ่ายของตัวเองกับเพื่อนในวัยเด็ก คุณจะทำอะไร?',
         choices: {
           A: 'ค้นหาสิ่งของอื่น ๆ ที่เกี่ยวข้องกับวันนั้น',
@@ -2031,8 +2028,9 @@
         }
       },
       {
-        id: 4, actNo: 1, crop: '64% 30%',
+        id: 4, actNo: 1,
         scene: 'องก์ที่ 1 The Discovery',
+        image: 'images/questions/q-4.png',
         text: 'หากกำลังนึกถึงวันที่มีความสุขในวัยเด็ก คุณจะนึกถึงอะไรเป็นพิเศษ?',
         choices: {
           A: 'เรื่องราวสนุก ๆ ที่เคยสร้างขึ้นจากจินตนาการของตัวเองและเพื่อน',
@@ -2042,8 +2040,9 @@
         }
       },
       {
-        id: 5, actNo: 1, crop: '52% 48%',
+        id: 5, actNo: 1,
         scene: 'องก์ที่ 1 The Discovery',
+        image: null, // ยังไม่มีไฟล์ 5.png ในไดรฟ์
         text: 'เมื่อได้สัมผัสตุ๊กตาตัวโปรดอีกครั้ง คุณจะทำอะไร?',
         choices: {
           A: 'นึกถึงเกมที่เคยเล่นกับตุ๊กตาตัวนี้ในวัยเด็ก',
@@ -2053,8 +2052,23 @@
         }
       },
       {
-        id: 6, actNo: 1, crop: '46% 38%',
+        id: 6, actNo: 1,
         scene: 'องก์ที่ 1 The Discovery',
+        image: 'images/questions/q-20.png', // จากไฟล์ 20v1.png (ข้อ 20 เดิม)
+        text: 'ก่อนจะเผลอหลับไป คุณอยากทำอะไรเป็นสิ่งสุดท้าย?',
+        choices: {
+          A: 'ฮัมเพลงเบา ๆ ให้ตัวเองและตุ๊กตาฟังจนเผลอหลับไป',
+          B: 'มองภาพถ่ายของตัวเองกับเพื่อน แล้วจดจำรายละเอียดของวันนั้นไว้',
+          C: 'กอดตุ๊กตาตัวโปรดเอาไว้ เพราะรู้สึกอบอุ่นและปลอดภัย',
+          D: 'มองตุ๊กตาตัวโปรดอีกครั้งและจดจำภาพนี้ไว้เป็นความทรงจำก่อนหลับ'
+        }
+      },
+
+      // องก์ที่ 2 — THE CHILDHOOD (ในฝัน: เจอเพื่อน -> เริ่มเล่น -> แตะตุ๊กตาขยับได้ -> เล่นด้วยกัน)
+      {
+        id: 7, actNo: 2,
+        scene: 'องก์ที่ 2 The Childhood',
+        image: 'images/questions/q-6.png',
         text: 'เมื่อได้กลับมาเห็นเพื่อนในวัยเด็กอีกครั้ง คุณจะทำอย่างไร?',
         choices: {
           A: 'ฮัมเพลงหรือร้องทักทายด้วยทำนองที่เคยร้องเล่นด้วยกัน',
@@ -2063,11 +2077,10 @@
           D: 'สังเกตสีหน้า ท่าทาง และรายละเอียดของเพื่อนที่ไม่ได้พบกันมานาน'
         }
       },
-
-      // องก์ที่ 2 — THE CHILDHOOD
       {
-        id: 7, actNo: 2, crop: '50% 42%',
+        id: 8, actNo: 2,
         scene: 'องก์ที่ 2 The Childhood',
+        image: 'images/questions/q-7.png',
         text: 'หากได้กลับมาเล่นกับเพื่อนในวัยเด็กอีกครั้ง คุณอยากเริ่มเล่นอะไร?',
         choices: {
           A: 'แต่งตัวให้ตุ๊กตาและจัดแฟชั่นโชว์ พร้อมถ่ายภาพเก็บไว้',
@@ -2077,8 +2090,9 @@
         }
       },
       {
-        id: 8, actNo: 2, crop: '52% 36%',
+        id: 9, actNo: 2,
         scene: 'องก์ที่ 2 The Childhood',
+        image: 'images/questions/q-8.png',
         text: 'เมื่อพบว่าตุ๊กตาตัวโปรดสามารถขยับได้ คุณจะทำอย่างไร?',
         choices: {
           A: 'พูดคุยกับตุ๊กตาเหมือนเป็นเพื่อนคนหนึ่งและชวนมาเล่นด้วยกัน',
@@ -2088,8 +2102,21 @@
         }
       },
       {
-        id: 9, actNo: 2, crop: '30% 48%',
+        id: 10, actNo: 2,
         scene: 'องก์ที่ 2 The Childhood',
+        image: 'images/questions/q-16.png',
+        text: 'เมื่อรู้ว่าของเล่นมีชีวิตเฉพาะตอนที่คุณสัมผัส คุณจะทำอย่างไร?',
+        choices: {
+          A: 'สังเกตการเปลี่ยนแปลงเล็ก ๆ น้อย ๆ ของตุ๊กตาเมื่อสัมผัสและปล่อยมือ',
+          B: 'ทดลองแตะของเล่นหลาย ๆ ชิ้นเพื่อดูว่าแต่ละตัวจะมีท่าทางอย่างไร',
+          C: 'จินตนาการว่าของเล่นแต่ละตัวมีบุคลิกและเรื่องราวของตัวเอง',
+          D: 'คิดเกมที่ให้เพื่อนผลัดกันแตะของเล่นเพื่อทำภารกิจให้สำเร็จ'
+        }
+      },
+      {
+        id: 11, actNo: 2,
+        scene: 'องก์ที่ 2 The Childhood',
+        image: 'images/questions/q-9.png',
         text: 'หากกำลังสร้างบ้านให้กับตุ๊กตา คุณจะมีส่วนร่วมอย่างไร?',
         choices: {
           A: 'ตกแต่งบ้านด้วยสิ่งของชิ้นเล็ก ๆ ให้ดูสวยงามและมีรายละเอียดครบถ้วน',
@@ -2099,8 +2126,9 @@
         }
       },
       {
-        id: 10, actNo: 2, crop: '22% 56%',
+        id: 12, actNo: 2,
         scene: 'องก์ที่ 2 The Childhood',
+        image: 'images/questions/q-10.png',
         text: 'หากได้สร้างการผจญภัยจากของเล่น คุณจะเลือกแนวทางแบบใด?',
         choices: {
           A: 'กำหนดเส้นทางให้รถของเล่นเดินทางผ่านสิ่งกีดขวางต่าง ๆ',
@@ -2110,8 +2138,9 @@
         }
       },
       {
-        id: 11, actNo: 2, crop: '76% 30%',
+        id: 13, actNo: 2,
         scene: 'องก์ที่ 2 The Childhood',
+        image: 'images/questions/q-11.png',
         text: 'เมื่อมีคีย์บอร์ดและตุ๊กตาอยู่ตรงหน้า คุณอยากทำอะไร?',
         choices: {
           A: 'คิดเรื่องราวและบทบาทให้ตุ๊กตาแต่ละตัวเพื่อจัดการแสดง',
@@ -2121,8 +2150,9 @@
         }
       },
       {
-        id: 12, actNo: 2, crop: '34% 78%',
+        id: 14, actNo: 2,
         scene: 'องก์ที่ 2 The Childhood',
+        image: 'images/questions/q-12.png',
         text: 'หากได้แข่งขันเล่นเกมกับเพื่อน คุณจะชอบกิจกรรมแบบไหน?',
         choices: {
           A: 'เล่นเกมแก้ปริศนาหรือเกมที่ต้องใช้คะแนนและการวางแผน',
@@ -2132,8 +2162,9 @@
         }
       },
       {
-        id: 13, actNo: 2, crop: '58% 66%',
+        id: 15, actNo: 2,
         scene: 'องก์ที่ 2 The Childhood',
+        image: 'images/questions/q-13.png',
         text: 'เมื่อพบของสะสมและสิ่งของชิ้นเล็ก ๆ มากมาย คุณจะทำอะไร?',
         choices: {
           A: 'ร้องเพลงหรือฮัมทำนองไปพร้อมกับจัดของเล่นต่าง ๆ',
@@ -2143,8 +2174,9 @@
         }
       },
       {
-        id: 14, actNo: 2, crop: '48% 34%',
+        id: 16, actNo: 2,
         scene: 'องก์ที่ 2 The Childhood',
+        image: 'images/questions/q-14.png',
         text: 'หากได้แต่งตัวให้ตุ๊กตา คุณจะสนุกกับส่วนไหนมากที่สุด?',
         choices: {
           A: 'เลือกชุดและจัดท่าทางตุ๊กตาเพื่อถ่ายภาพแฟชั่นโชว์',
@@ -2153,9 +2185,12 @@
           D: 'สร้างภารกิจตามหาชุดลับหรือเครื่องประดับที่ซ่อนอยู่ในห้อง'
         }
       },
+
+      // องก์ที่ 3 — THE AWAKENING (ใกล้ตื่น -> ช่วงเวลาสุดท้าย -> บอกลา -> ตื่นขึ้นจริง)
       {
-        id: 15, actNo: 2, crop: '72% 72%',
-        scene: 'องก์ที่ 2 The Childhood',
+        id: 17, actNo: 3,
+        scene: 'องก์ที่ 3 The Awakening',
+        image: 'images/questions/q-15.png',
         text: 'หากต้องสร้างบ้านหลังสุดท้ายให้ตุ๊กตา คุณจะเลือกทำอะไร?',
         choices: {
           A: 'ชวนเพื่อนช่วยกันสร้างบ้านที่ทุกตัวอยู่ร่วมกันอย่างมีความสุข',
@@ -2165,21 +2200,9 @@
         }
       },
       {
-        id: 16, actNo: 2, crop: '50% 46%',
-        scene: 'องก์ที่ 2 The Childhood',
-        text: 'เมื่อรู้ว่าของเล่นมีชีวิตเฉพาะตอนที่คุณสัมผัส คุณจะทำอย่างไร?',
-        choices: {
-          A: 'สังเกตการเปลี่ยนแปลงเล็ก ๆ น้อย ๆ ของตุ๊กตาเมื่อสัมผัสและปล่อยมือ',
-          B: 'ทดลองแตะของเล่นหลาย ๆ ชิ้นเพื่อดูว่าแต่ละตัวจะมีท่าทางอย่างไร',
-          C: 'จินตนาการว่าของเล่นแต่ละตัวมีบุคลิกและเรื่องราวของตัวเอง',
-          D: 'คิดเกมที่ให้เพื่อนผลัดกันแตะของเล่นเพื่อทำภารกิจให้สำเร็จ'
-        }
-      },
-
-      // องก์ที่ 3 — THE AWAKENING
-      {
-        id: 17, actNo: 3, crop: '24% 34%',
+        id: 18, actNo: 3,
         scene: 'องก์ที่ 3 The Awakening',
+        image: 'images/questions/q-17.png',
         text: 'หากมีเวลาเล่นกับเพื่อนอีกเพียงหนึ่งเกม คุณจะเลือกทำอะไร?',
         choices: {
           A: 'สร้างด่านผจญภัยสุดท้ายที่ต้องช่วยกันผ่านให้สำเร็จ',
@@ -2189,8 +2212,9 @@
         }
       },
       {
-        id: 18, actNo: 3, crop: '52% 46%',
+        id: 19, actNo: 3,
         scene: 'องก์ที่ 3 The Awakening',
+        image: 'images/questions/q-18.png',
         text: 'หากต้องสร้างฉากสุดท้ายจากของเล่นทั้งหมด คุณจะเลือกทำอย่างไร?',
         choices: {
           A: 'สร้างเรื่องราวและจัดวางตัวละครให้กลายเป็นฉากหนึ่งในจินตนาการ',
@@ -2200,8 +2224,9 @@
         }
       },
       {
-        id: 19, actNo: 3, crop: '32% 62%',
+        id: 20, actNo: 3,
         scene: 'องก์ที่ 3 The Awakening',
+        image: 'images/questions/q-19.png',
         text: 'เมื่อถึงเวลาต้องแยกย้ายกับเพื่อน คุณจะทำอะไร?',
         choices: {
           A: 'เล่นเกมเล็ก ๆ ร่วมกันอีกครั้งและบันทึกคะแนนสุดท้ายเอาไว้',
@@ -2211,19 +2236,9 @@
         }
       },
       {
-        id: 20, actNo: 3, crop: '42% 66%',
+        id: 21, actNo: 3,
         scene: 'องก์ที่ 3 The Awakening',
-        text: 'ก่อนจะหลับไป คุณอยากทำอะไรเป็นสิ่งสุดท้าย?',
-        choices: {
-          A: 'ฮัมเพลงเบา ๆ ให้ตัวเองและตุ๊กตาฟังจนเผลอหลับไป',
-          B: 'มองภาพถ่ายของตัวเองกับเพื่อน แล้วจดจำรายละเอียดของวันนั้นไว้',
-          C: 'กอดตุ๊กตาตัวโปรดเอาไว้ เพราะรู้สึกอบอุ่นและปลอดภัย',
-          D: 'มองตุ๊กตาตัวโปรดอีกครั้งและจดจำภาพนี้ไว้เป็นความทรงจำก่อนหลับ'
-        }
-      },
-      {
-        id: 21, actNo: 3, crop: '64% 48%',
-        scene: 'องก์ที่ 3 The Awakening',
+        image: 'images/questions/q-21.png',
         text: 'หากตุ๊กตาตัวโปรดขยับได้เล็กน้อยหลังจากคุณตื่นขึ้นมา คุณจะทำอย่างไร?',
         choices: {
           A: 'ถ่ายภาพหรือเขียนบันทึกช่วงเวลานี้ไว้ เพื่อเก็บเป็นความทรงจำอีกหนึ่งเรื่อง',
@@ -2388,12 +2403,15 @@
         ? 'แตะหน้าจอเพื่อเข้าสู่คำถาม'
         : 'แตะหน้าจอเพื่ออ่านต่อ';
 
+      const storyFrame = document.getElementById('storyFrame');
       const storyImg = document.getElementById('storyImg');
       const actTheme = actThemes[activeStoryChapter.actNo] || actThemes[1];
-      setSafeImage(storyImg, slide.image, activeStoryChapter.actLabel, slide.caption, actTheme.color);
-      storyImg.style.objectPosition = slide.focus || '50% 50%';
-      storyImg.style.transformOrigin = slide.focus || '50% 50%';
-      storyImg.style.transform = `scale(${slide.zoom || 1})`;
+      if (slide.image) {
+        storyFrame.style.display = '';
+        setSafeImage(storyImg, slide.image, activeStoryChapter.actLabel, slide.caption, actTheme.color);
+      } else {
+        storyFrame.style.display = 'none';
+      }
 
       document.getElementById('storyDots').innerHTML = slides
         .map((_, i) => `<span class="${i < currentStoryIdx ? 'done' : i === currentStoryIdx ? 'current' : ''}"></span>`)
@@ -2439,10 +2457,14 @@
       document.getElementById('questionScene').textContent = q.scene;
       document.getElementById('questionText').textContent = q.text;
 
+      const qFrame = document.getElementById('questionFrame');
       const qImg = document.getElementById('questionImg');
-      const targetSrc = q.customImage || theme.image;
-      setSafeImage(qImg, targetSrc, q.scene, `คำถามข้อที่ ${q.id}`, theme.color);
-      qImg.style.objectPosition = q.actNo === 2 ? '54% 46%' : '50% 50%';
+      if (q.image) {
+        qFrame.style.display = '';
+        setSafeImage(qImg, q.image, q.scene, `คำถามข้อที่ ${q.id}`, theme.color);
+      } else {
+        qFrame.style.display = 'none';
+      }
 
       const choicesList = document.getElementById('choicesList');
       choicesList.style.pointerEvents = 'auto';
