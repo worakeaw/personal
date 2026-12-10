@@ -7,11 +7,11 @@
   <meta name="theme-color" content="#FAF6EC" />
   <title>The Little Museum, INNER CHILD 29</title>
 
-  <!-- ฟอนต์งานนิทรรศการ: Bricolage Grotesque + IBM Plex Sans Thai + Mali -->
+  <!-- ฟอนต์ลายมือเด็กตัวกลม: Fredoka + Mali -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Mali:wght@500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
 
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -51,12 +51,12 @@
       --act-wash: #EBF1FF;
 
       /* สีประจำห้องผลลัพธ์ */
-      --room-color: #F26B1D;
-      --room-wash: #FFF1E6;
+      --room-color: #D62828;
+      --room-wash: #FDECEC;
 
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --font-display: 'Bricolage Grotesque', 'IBM Plex Sans Thai', sans-serif;
-      --font-sans: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Fredoka', 'Mali', cursive, sans-serif;
+      --font-sans: 'Mali', cursive, sans-serif;
       --font-hand: 'Mali', cursive, sans-serif;
     }
 
@@ -177,7 +177,7 @@
     .brand-name {
       font-family: var(--font-display);
       font-size: 0.98rem;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: -0.01em;
       color: var(--cobalt);
     }
@@ -352,7 +352,7 @@
     .cover-title-en {
       font-family: var(--font-display);
       font-size: 2.05rem;
-      font-weight: 800;
+      font-weight: 700;
       line-height: 1.05;
       letter-spacing: -0.025em;
       color: var(--ink);
@@ -430,39 +430,16 @@
     .story-top {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: 12px;
     }
 
     .story-act-label {
       font-family: var(--font-display);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
       color: var(--act-color);
-    }
-
-    .story-dots {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .story-dots span {
-      width: 18px;
-      height: 3.5px;
-      border-radius: 99px;
-      background: rgba(28, 27, 34, 0.14);
-      transition: background-color 0.25s ease, width 0.25s var(--ease-out);
-    }
-
-    .story-dots span.done {
-      background: rgba(28, 27, 34, 0.35);
-    }
-
-    .story-dots span.current {
-      width: 28px;
-      background: var(--act-color);
     }
 
     .story-body {
@@ -487,7 +464,6 @@
       height: 100%;
       object-fit: contain;
       display: block;
-      mix-blend-mode: multiply;
     }
 
     .story-plate.fade-in img {
@@ -608,20 +584,10 @@
 
     .quiz-act-tag {
       font-family: var(--font-display);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
       color: var(--act-color);
-      text-align: center;
-    }
-
-    .quiz-count {
-      font-family: var(--font-display);
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--ink-muted);
-      font-variant-numeric: tabular-nums;
-      min-width: 44px;
       text-align: right;
     }
 
@@ -696,7 +662,6 @@
       object-fit: contain;
       object-position: 50% 50%;
       display: block;
-      mix-blend-mode: multiply;
     }
 
     .q-question {
@@ -924,7 +889,6 @@
       height: 100%;
       object-fit: contain;
       display: block;
-      mix-blend-mode: multiply;
     }
 
     .result-intro {
@@ -938,7 +902,7 @@
     .result-name-en {
       font-family: var(--font-display);
       font-size: 1.92rem;
-      font-weight: 800;
+      font-weight: 700;
       line-height: 1.08;
       letter-spacing: -0.025em;
       color: var(--ink);
@@ -1197,7 +1161,7 @@
     .st-museum {
       font-family: var(--font-display);
       font-size: 20px;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: 0.02em;
       color: #FFFFFF;
     }
@@ -1205,7 +1169,7 @@
     .st-zone {
       font-family: var(--font-display);
       font-size: 15px;
-      font-weight: 800;
+      font-weight: 700;
       color: #1C1B22;
       background: #FFC629;
       border: 2px solid #1C1B22;
@@ -1275,7 +1239,7 @@
     .st-title-en {
       font-family: var(--font-display);
       font-size: 38px;
-      font-weight: 800;
+      font-weight: 700;
       line-height: 1.05;
       letter-spacing: -0.025em;
       color: #1C1B22;
@@ -1416,7 +1380,7 @@
     .st-footer-brand {
       font-family: var(--font-display);
       font-size: 20px;
-      font-weight: 800;
+      font-weight: 700;
       color: #FFFFFF;
       line-height: 1.1;
     }
@@ -1560,9 +1524,7 @@
         </button>
 
         <nav class="nav-drawer" id="navLinks">
-          <a href="https://innerchird.vercel.app/index.html">หน้าแรกนิทรรศการ</a>
-          <a href="https://innerchird.vercel.app/main_menu.html">ห้องนิทรรศการ</a>
-          <a href="https://innerchird.vercel.app/art_show.html">แกลเลอรีผลงาน</a>
+          <a href="https://innerchird.vercel.app/index.html">นิทรรศการ</a>
           <a href="#" class="active" id="navCurrentQuiz">แบบทดสอบบุคลิกภาพ</a>
         </nav>
       </header>
@@ -1597,13 +1559,12 @@
       <!-- ================= 2. หน้าเนื้อเรื่องคั่นองก์ ================= -->
       <section class="screen story-screen" id="screen-story">
         <div class="story-top">
-          <span class="story-act-label" id="storyAct">องก์ที่ 1 The Discovery</span>
-          <div class="story-dots" id="storyDots"></div>
+          <span class="story-act-label" id="storyAct">The Discovery</span>
         </div>
 
         <div class="story-body" id="storyContent">
           <div class="story-plate" id="storyFrame">
-            <img id="storyImg" src="images/story/story-1-1.gif" alt="ภาพประกอบเนื้อเรื่อง" />
+            <img id="storyImg" src="images/story/story-1-1.gif?v=2" alt="ภาพประกอบเนื้อเรื่อง" />
           </div>
           <div class="story-caption" id="storyCaption"></div>
           <p class="story-prose" id="storyText"></p>
@@ -1623,13 +1584,12 @@
         <div class="quiz-inner">
           <div class="quiz-bar">
             <button class="btn-back" id="btnBack" type="button">ย้อนกลับ</button>
-            <span class="quiz-act-tag" id="questionScene">องก์ที่ 1 The Discovery</span>
-            <span class="quiz-count" id="progressLabel">1 / 21</span>
+            <span class="quiz-act-tag" id="questionScene">The Discovery</span>
           </div>
 
           <div class="q-stage" id="qStage">
             <div class="q-scene-peek" id="questionFrame">
-              <img id="questionImg" src="images/questions/q-1.png" alt="ฉากประกอบคำถาม" />
+              <img id="questionImg" src="images/questions/q-1.png?v=2" alt="ฉากประกอบคำถาม" />
             </div>
 
             <h2 class="q-question" id="questionText"></h2>
@@ -1655,7 +1615,7 @@
           </div>
 
           <div class="result-art">
-            <img id="resImg" src="images/room-H.jpg?v=2" alt="ภาพประจำห้องของคุณ" />
+            <img id="resImg" src="images/room-H.png" alt="ภาพประจำห้องของคุณ" />
           </div>
 
           <div class="result-intro">ห้องของคุณคือ</div>
@@ -1837,14 +1797,14 @@
 
     // โหลดไฟล์ GIF เนื้อเรื่องไว้ล่วงหน้าเพื่อไม่ให้สะดุดตอนเปิดหน้า
     [
-      'images/story/story-1-1.gif',
-      'images/story/story-1-2.gif',
-      'images/story/story-1-3.gif',
-      'images/story/story-2-1.gif',
-      'images/story/Wave.gif',
-      'images/story/story-3-1.gif',
-      'images/story/story-3-2.gif',
-      'images/story/Bed.gif'
+      'images/story/story-1-1.gif?v=2',
+      'images/story/story-1-2.gif?v=2',
+      'images/story/story-1-3.gif?v=2',
+      'images/story/story-2-1.gif?v=2',
+      'images/story/Wave.gif?v=2',
+      'images/story/story-3-1.gif?v=2',
+      'images/story/story-3-2.gif?v=2',
+      'images/story/Bed.gif?v=2'
     ].forEach(src => {
       const pre = new Image();
       pre.src = src;
@@ -1871,21 +1831,21 @@
     const storyChapters = {
       act1: {
         actNo: 1,
-        actLabel: 'องก์ที่ 1 The Discovery',
+        actLabel: 'The Discovery',
         nextQIdx: 0,
         slides: [
           {
-            image: 'images/story/story-1-1.gif',
+            image: 'images/story/story-1-1.gif?v=2',
             caption: 'คืนก่อนย้ายไปเรียนมหาวิทยาลัย',
             text: 'คุณกำลังเก็บของในห้องนอนเพื่อเตรียมย้ายไปเรียนมหาวิทยาลัย\nรอบห้องมีกระเป๋าและกล่องลังวางอยู่'
           },
           {
-            image: 'images/story/story-1-2.gif',
+            image: 'images/story/story-1-2.gif?v=2',
             caption: 'ใต้เตียง',
             text: 'ระหว่างจัดของ คุณเห็นบางอย่างอยู่ใต้เตียง'
           },
           {
-            image: 'images/story/story-1-3.gif',
+            image: 'images/story/story-1-3.gif?v=2',
             caption: 'กล่องไม้เก่า',
             text: 'คุณลองลากมันออกมา แล้วเจอกล่องไม้เก่า ๆ ใบหนึ่ง'
           }
@@ -1893,11 +1853,11 @@
       },
       act2_dream: {
         actNo: 2,
-        actLabel: 'องก์ที่ 2 The Childhood',
+        actLabel: 'The Childhood',
         nextQIdx: 6,
         slides: [
           {
-            image: 'images/story/story-2-1.gif',
+            image: 'images/story/story-2-1.gif?v=2',
             caption: 'ความฝัน',
             text: 'คุณเผลอหลับไป แล้วฝันถึงเพื่อนในวัยเด็ก'
           }
@@ -1905,11 +1865,11 @@
       },
       act2_doll: {
         actNo: 2,
-        actLabel: 'องก์ที่ 2 The Childhood',
+        actLabel: 'The Childhood',
         nextQIdx: 8,
         slides: [
           {
-            image: 'images/story/Wave.gif',
+            image: 'images/story/Wave.gif?v=2',
             caption: 'ตุ๊กตาตัวโปรด',
             text: 'ระหว่างที่กำลังเล่นด้วยกัน คุณพบว่าพอแตะตุ๊กตาตัวโปรด มันขยับได้'
           }
@@ -1917,11 +1877,11 @@
       },
       act3_call: {
         actNo: 3,
-        actLabel: 'องก์ที่ 3 The Awakening',
+        actLabel: 'The Awakening',
         nextQIdx: 16,
         slides: [
           {
-            image: 'images/story/story-3-1.gif',
+            image: 'images/story/story-3-1.gif?v=2',
             caption: 'เสียงเรียกในความฝัน',
             text: 'คุณได้ยินเสียงแม่เรียกให้ตื่นดังแว่วเข้ามา\nเวลาในความฝันใกล้จะหมดลงแล้ว'
           }
@@ -1929,16 +1889,16 @@
       },
       act3_awake: {
         actNo: 3,
-        actLabel: 'องก์ที่ 3 The Awakening',
+        actLabel: 'The Awakening',
         nextQIdx: 20,
         slides: [
           {
-            image: 'images/story/story-3-2.gif',
+            image: 'images/story/story-3-2.gif?v=2',
             caption: 'หลังตื่นนอน',
             text: 'คุณตื่นขึ้นมาในห้องนอน แล้วหวนนึกถึงความฝันเมื่อครู่'
           },
           {
-            image: 'images/story/Bed.gif',
+            image: 'images/story/Bed.gif?v=2',
             caption: 'ข้างเตียง',
             text: 'คุณกำลังจะลุกจากเตียง แต่สังเกตเห็นตุ๊กตาตัวโปรดของคุณขยับเล็กน้อย'
           }
@@ -1957,16 +1917,16 @@
        2. ตารางคะแนน 21 ข้อ × 4 ตัวเลือก (จัดลำดับใหม่ตามเนื้อเรื่อง ครบแบบละ 12)
     ===================================================== */
     const scoringKey = {
-      1:  { A: 'H', B: 'T', C: 'A', D: 'M' },
-      2:  { A: 'T', B: 'A', C: 'M', D: 'P' },
-      3:  { A: 'A', B: 'M', C: 'P', D: 'R' },
-      4:  { A: 'M', B: 'P', C: 'R', D: 'Y' },
-      5:  { A: 'P', B: 'R', C: 'T', D: 'H' },
-      6:  { A: 'R', B: 'Y', C: 'H', D: 'Y' },
+      1: { A: 'H', B: 'T', C: 'A', D: 'M' },
+      2: { A: 'T', B: 'A', C: 'M', D: 'P' },
+      3: { A: 'A', B: 'M', C: 'P', D: 'R' },
+      4: { A: 'M', B: 'P', C: 'R', D: 'Y' },
+      5: { A: 'P', B: 'R', C: 'T', D: 'H' },
+      6: { A: 'R', B: 'Y', C: 'H', D: 'Y' },
 
-      7:  { A: 'R', B: 'Y', C: 'H', D: 'T' },
-      8:  { A: 'Y', B: 'H', C: 'T', D: 'A' },
-      9:  { A: 'H', B: 'T', C: 'A', D: 'M' },
+      7: { A: 'R', B: 'Y', C: 'H', D: 'T' },
+      8: { A: 'Y', B: 'H', C: 'T', D: 'A' },
+      9: { A: 'H', B: 'T', C: 'A', D: 'M' },
       10: { A: 'T', B: 'A', C: 'M', D: 'P' },
       11: { A: 'T', B: 'A', C: 'M', D: 'P' },
       12: { A: 'A', B: 'M', C: 'P', D: 'R' },
@@ -1991,8 +1951,8 @@
       // องก์ที่ 1 — THE DISCOVERY (ตื่นอยู่: เก็บของ -> เจอกล่องไม้ -> ดูของเก่า -> ก่อนเผลอหลับ)
       {
         id: 1, actNo: 1,
-        scene: 'องก์ที่ 1 The Discovery',
-        image: 'images/questions/q-1.png',
+        scene: 'The Discovery',
+        image: 'images/questions/q-1.png?v=2',
         text: 'เมื่อพบกล่องไม้เก่า ๆ ที่ซ่อนอยู่ใต้เตียง คุณจะทำอย่างไร?',
         choices: {
           A: 'นึกถึงช่วงเวลาที่เคยใช้สิ่งของเหล่านี้ร่วมกับคนสำคัญ',
@@ -2003,8 +1963,8 @@
       },
       {
         id: 2, actNo: 1,
-        scene: 'องก์ที่ 1 The Discovery',
-        image: 'images/questions/q-2.png',
+        scene: 'The Discovery',
+        image: 'images/questions/q-2.png?v=2',
         text: 'เมื่อพบตุ๊กตาตัวโปรดและของเล่นเก่ามากมาย คุณจะสนใจสิ่งใดเป็นพิเศษ?',
         choices: {
           A: 'สำรวจรอยเย็บและรายละเอียดเล็ก ๆ บนตุ๊กตา',
@@ -2015,8 +1975,8 @@
       },
       {
         id: 3, actNo: 1,
-        scene: 'องก์ที่ 1 The Discovery',
-        image: 'images/questions/q-3.png',
+        scene: 'The Discovery',
+        image: 'images/questions/q-3.png?v=2',
         text: 'เมื่อพบรูปถ่ายของตัวเองกับเพื่อนในวัยเด็ก คุณจะทำอะไร?',
         choices: {
           A: 'ค้นหาสิ่งของอื่น ๆ ที่เกี่ยวข้องกับวันนั้น',
@@ -2027,8 +1987,8 @@
       },
       {
         id: 4, actNo: 1,
-        scene: 'องก์ที่ 1 The Discovery',
-        image: 'images/questions/q-4.png',
+        scene: 'The Discovery',
+        image: 'images/questions/q-4.png?v=2',
         text: 'หากกำลังนึกถึงวันที่มีความสุขในวัยเด็ก คุณจะนึกถึงอะไรเป็นพิเศษ?',
         choices: {
           A: 'เรื่องราวสนุก ๆ ที่เคยสร้างขึ้นจากจินตนาการของตัวเองและเพื่อน',
@@ -2039,8 +1999,8 @@
       },
       {
         id: 5, actNo: 1,
-        scene: 'องก์ที่ 1 The Discovery',
-        image: 'images/questions/q-5.png',
+        scene: 'The Discovery',
+        image: 'images/questions/q-5.png?v=2',
         text: 'เมื่อได้สัมผัสตุ๊กตาตัวโปรดอีกครั้ง คุณจะทำอะไร?',
         choices: {
           A: 'นึกถึงเกมที่เคยเล่นกับตุ๊กตาตัวนี้ในวัยเด็ก',
@@ -2051,8 +2011,8 @@
       },
       {
         id: 6, actNo: 1,
-        scene: 'องก์ที่ 1 The Discovery',
-        image: 'images/questions/q-20.png', // จากไฟล์ 20v1.png (ข้อ 20 เดิม)
+        scene: 'The Discovery',
+        image: 'images/questions/q-20.png?v=2', // จากไฟล์ 20v1.png (ข้อ 20 เดิม)
         text: 'ก่อนจะเผลอหลับไป คุณอยากทำอะไรเป็นสิ่งสุดท้าย?',
         choices: {
           A: 'ฮัมเพลงเบา ๆ ให้ตัวเองและตุ๊กตาฟังจนเผลอหลับไป',
@@ -2065,8 +2025,8 @@
       // องก์ที่ 2 — THE CHILDHOOD (ในฝัน: เจอเพื่อน -> เริ่มเล่น -> แตะตุ๊กตาขยับได้ -> เล่นด้วยกัน)
       {
         id: 7, actNo: 2,
-        scene: 'องก์ที่ 2 The Childhood',
-        image: 'images/questions/q-6.png',
+        scene: 'The Childhood',
+        image: 'images/questions/q-6.png?v=2',
         text: 'เมื่อได้กลับมาเห็นเพื่อนในวัยเด็กอีกครั้ง คุณจะทำอย่างไร?',
         choices: {
           A: 'ฮัมเพลงหรือร้องทักทายด้วยทำนองที่เคยร้องเล่นด้วยกัน',
@@ -2077,8 +2037,8 @@
       },
       {
         id: 8, actNo: 2,
-        scene: 'องก์ที่ 2 The Childhood',
-        image: 'images/questions/q-7.png',
+        scene: 'The Childhood',
+        image: 'images/questions/q-7.png?v=2',
         text: 'หากได้กลับมาเล่นกับเพื่อนในวัยเด็กอีกครั้ง คุณอยากเริ่มเล่นอะไร?',
         choices: {
           A: 'แต่งตัวให้ตุ๊กตาและจัดแฟชั่นโชว์ พร้อมถ่ายภาพเก็บไว้',
@@ -2089,8 +2049,8 @@
       },
       {
         id: 9, actNo: 2,
-        scene: 'องก์ที่ 2 The Childhood',
-        image: 'images/questions/q-8.png',
+        scene: 'The Childhood',
+        image: 'images/questions/q-8.png?v=2',
         text: 'เมื่อพบว่าตุ๊กตาตัวโปรดสามารถขยับได้ คุณจะทำอย่างไร?',
         choices: {
           A: 'พูดคุยกับตุ๊กตาเหมือนเป็นเพื่อนคนหนึ่งและชวนมาเล่นด้วยกัน',
@@ -2101,8 +2061,8 @@
       },
       {
         id: 10, actNo: 2,
-        scene: 'องก์ที่ 2 The Childhood',
-        image: 'images/questions/q-16.png',
+        scene: 'The Childhood',
+        image: 'images/questions/q-16.png?v=2',
         text: 'เมื่อรู้ว่าของเล่นมีชีวิตเฉพาะตอนที่คุณสัมผัส คุณจะทำอย่างไร?',
         choices: {
           A: 'สังเกตการเปลี่ยนแปลงเล็ก ๆ น้อย ๆ ของตุ๊กตาเมื่อสัมผัสและปล่อยมือ',
@@ -2113,8 +2073,8 @@
       },
       {
         id: 11, actNo: 2,
-        scene: 'องก์ที่ 2 The Childhood',
-        image: 'images/questions/q-9.png',
+        scene: 'The Childhood',
+        image: 'images/questions/q-9.png?v=2',
         text: 'หากกำลังสร้างบ้านให้กับตุ๊กตา คุณจะมีส่วนร่วมอย่างไร?',
         choices: {
           A: 'ตกแต่งบ้านด้วยสิ่งของชิ้นเล็ก ๆ ให้ดูสวยงามและมีรายละเอียดครบถ้วน',
@@ -2125,8 +2085,8 @@
       },
       {
         id: 12, actNo: 2,
-        scene: 'องก์ที่ 2 The Childhood',
-        image: 'images/questions/q-10.png',
+        scene: 'The Childhood',
+        image: 'images/questions/q-10.png?v=2',
         text: 'หากได้สร้างการผจญภัยจากของเล่น คุณจะเลือกแนวทางแบบใด?',
         choices: {
           A: 'กำหนดเส้นทางให้รถของเล่นเดินทางผ่านสิ่งกีดขวางต่าง ๆ',
@@ -2137,8 +2097,8 @@
       },
       {
         id: 13, actNo: 2,
-        scene: 'องก์ที่ 2 The Childhood',
-        image: 'images/questions/q-11.png',
+        scene: 'The Childhood',
+        image: 'images/questions/q-11.png?v=2',
         text: 'เมื่อมีคีย์บอร์ดและตุ๊กตาอยู่ตรงหน้า คุณอยากทำอะไร?',
         choices: {
           A: 'คิดเรื่องราวและบทบาทให้ตุ๊กตาแต่ละตัวเพื่อจัดการแสดง',
@@ -2149,8 +2109,8 @@
       },
       {
         id: 14, actNo: 2,
-        scene: 'องก์ที่ 2 The Childhood',
-        image: 'images/questions/q-12.png',
+        scene: 'The Childhood',
+        image: 'images/questions/q-12.png?v=2',
         text: 'หากได้แข่งขันเล่นเกมกับเพื่อน คุณจะชอบกิจกรรมแบบไหน?',
         choices: {
           A: 'เล่นเกมแก้ปริศนาหรือเกมที่ต้องใช้คะแนนและการวางแผน',
@@ -2161,8 +2121,8 @@
       },
       {
         id: 15, actNo: 2,
-        scene: 'องก์ที่ 2 The Childhood',
-        image: 'images/questions/q-13.png',
+        scene: 'The Childhood',
+        image: 'images/questions/q-13.png?v=2',
         text: 'เมื่อพบของสะสมและสิ่งของชิ้นเล็ก ๆ มากมาย คุณจะทำอะไร?',
         choices: {
           A: 'ร้องเพลงหรือฮัมทำนองไปพร้อมกับจัดของเล่นต่าง ๆ',
@@ -2173,8 +2133,8 @@
       },
       {
         id: 16, actNo: 2,
-        scene: 'องก์ที่ 2 The Childhood',
-        image: 'images/questions/q-14.png',
+        scene: 'The Childhood',
+        image: 'images/questions/q-14.png?v=2',
         text: 'หากได้แต่งตัวให้ตุ๊กตา คุณจะสนุกกับส่วนไหนมากที่สุด?',
         choices: {
           A: 'เลือกชุดและจัดท่าทางตุ๊กตาเพื่อถ่ายภาพแฟชั่นโชว์',
@@ -2187,8 +2147,8 @@
       // องก์ที่ 3 — THE AWAKENING (ใกล้ตื่น -> ช่วงเวลาสุดท้าย -> บอกลา -> ตื่นขึ้นจริง)
       {
         id: 17, actNo: 3,
-        scene: 'องก์ที่ 3 The Awakening',
-        image: 'images/questions/q-15.png',
+        scene: 'The Awakening',
+        image: 'images/questions/q-15.png?v=2',
         text: 'หากต้องสร้างบ้านหลังสุดท้ายให้ตุ๊กตา คุณจะเลือกทำอะไร?',
         choices: {
           A: 'ชวนเพื่อนช่วยกันสร้างบ้านที่ทุกตัวอยู่ร่วมกันอย่างมีความสุข',
@@ -2199,8 +2159,8 @@
       },
       {
         id: 18, actNo: 3,
-        scene: 'องก์ที่ 3 The Awakening',
-        image: 'images/questions/q-17.png',
+        scene: 'The Awakening',
+        image: 'images/questions/q-17.png?v=2',
         text: 'หากมีเวลาเล่นกับเพื่อนอีกเพียงหนึ่งเกม คุณจะเลือกทำอะไร?',
         choices: {
           A: 'สร้างด่านผจญภัยสุดท้ายที่ต้องช่วยกันผ่านให้สำเร็จ',
@@ -2211,8 +2171,8 @@
       },
       {
         id: 19, actNo: 3,
-        scene: 'องก์ที่ 3 The Awakening',
-        image: 'images/questions/q-18.png',
+        scene: 'The Awakening',
+        image: 'images/questions/q-18.png?v=2',
         text: 'หากต้องสร้างฉากสุดท้ายจากของเล่นทั้งหมด คุณจะเลือกทำอย่างไร?',
         choices: {
           A: 'สร้างเรื่องราวและจัดวางตัวละครให้กลายเป็นฉากหนึ่งในจินตนาการ',
@@ -2223,8 +2183,8 @@
       },
       {
         id: 20, actNo: 3,
-        scene: 'องก์ที่ 3 The Awakening',
-        image: 'images/questions/q-19.png',
+        scene: 'The Awakening',
+        image: 'images/questions/q-19.png?v=2',
         text: 'เมื่อถึงเวลาต้องแยกย้ายกับเพื่อน คุณจะทำอะไร?',
         choices: {
           A: 'เล่นเกมเล็ก ๆ ร่วมกันอีกครั้งและบันทึกคะแนนสุดท้ายเอาไว้',
@@ -2235,8 +2195,8 @@
       },
       {
         id: 21, actNo: 3,
-        scene: 'องก์ที่ 3 The Awakening',
-        image: 'images/questions/q-21.png',
+        scene: 'The Awakening',
+        image: 'images/questions/q-21.png?v=2',
         text: 'หากตุ๊กตาตัวโปรดขยับได้เล็กน้อยหลังจากคุณตื่นขึ้นมา คุณจะทำอย่างไร?',
         choices: {
           A: 'ถ่ายภาพหรือเขียนบันทึกช่วงเวลานี้ไว้ เพื่อเก็บเป็นความทรงจำอีกหนึ่งเรื่อง',
@@ -2255,9 +2215,9 @@
         zoneNo: '01',
         name: 'Hugs of Memories',
         subtitle: 'ห้องแห่งน้องเน่าและอ้อมกอด',
-        image: 'images/room-H.jpg?v=2',
-        color: '#E86A17',
-        wash: '#FFF1E6',
+        image: 'images/room-H.png',
+        color: '#D62828',
+        wash: '#FDECEC',
         traits: ['อบอุ่น', 'รักความสบายใจ'],
         personality: 'คุณให้ความสำคัญกับความสบายใจและความผูกพัน คุณยังคงเก็บมุมอ่อนโยนของตัวเองไว้เสมอ คนใกล้ตัวจึงสบายใจเมื่อได้อยู่กับคุณ',
         meaning: 'ห้องนี้รวมตุ๊กตาคู่ใจและหมอนใบเก่าจากวัยเด็ก ของเหล่านี้ช่วยปลอบใจคุณได้เสมอในวันที่เหนื่อย'
@@ -2266,9 +2226,9 @@
         zoneNo: '02',
         name: 'Tiny Treasures',
         subtitle: 'ห้องแห่งตุ๊กตาโมเดลและโลกใบจิ๋ว',
-        image: 'images/room-T.jpg?v=2',
-        color: '#D9458E',
-        wash: '#FEEBF4',
+        image: 'images/room-T.png',
+        color: '#EC6408',
+        wash: '#FFF1E6',
         traits: ['ช่างสังเกต', 'มีโลกส่วนตัว'],
         personality: 'คุณสังเกตเห็นรายละเอียดเล็ก ๆ ที่คนอื่นมองข้าม คุณมีรสนิยมชัดเจนและชอบจัดพื้นที่ของตัวเองให้เข้าที่',
         meaning: 'ห้องนี้รวมตุ๊กตา โมเดล และของจิ๋วที่เก็บสะสมไว้ ของชิ้นเล็กแต่ละชิ้นมีความหมายในตัวมันเอง'
@@ -2277,9 +2237,9 @@
         zoneNo: '03',
         name: 'Adventures in Childhood',
         subtitle: 'ห้องแห่งการละเล่นและการผจญภัย',
-        image: 'images/room-A.jpg?v=2',
-        color: '#1E9A53',
-        wash: '#E8F7EE',
+        image: 'images/room-A.png',
+        color: '#E09B00',
+        wash: '#FFF7DF',
         traits: ['รักอิสระ', 'ชอบลงมือทำ'],
         personality: 'คุณอยากลองสิ่งใหม่อยู่เสมอ คุณเรียนรู้ได้ดีเมื่อได้ลงมือทำจริง และมักชวนคนรอบตัวออกมาทำกิจกรรมด้วยกัน',
         meaning: 'ห้องนี้เล่าถึงการละเล่นกลางแจ้งและสนามเด็กเล่นตอนเย็น ช่วงเวลาที่ได้วิ่งเล่นกับเพื่อนอย่างเต็มที่'
@@ -2288,9 +2248,9 @@
         zoneNo: '04',
         name: 'Moods with Toys',
         subtitle: 'ห้องแห่งของเล่นและจินตนาการ',
-        image: 'images/room-M.jpg?v=2',
-        color: '#0D47E8',
-        wash: '#EBF1FF',
+        image: 'images/room-M.png',
+        color: '#28A72B',
+        wash: '#EAF9E8',
         traits: ['ช่างคิด', 'ชอบลองผิดลองถูก'],
         personality: 'คุณชอบรื้อ ประกอบ และดัดแปลงของรอบตัวในแบบของตัวเอง เวลาเจอปัญหา คุณมักลองวิธีใหม่ที่ต่างจากเดิม',
         meaning: 'ห้องนี้เต็มไปด้วยรูบิค เลโก้ และของเล่นประกอบ ของเล่นเหล่านี้เป็นจุดเริ่มต้นของความคิดสร้างสรรค์ในวันนี้'
@@ -2299,9 +2259,9 @@
         zoneNo: '05',
         name: 'Enjoy the Pixels',
         subtitle: 'ห้องแห่งเกมและโลกพิกเซล',
-        image: 'images/room-P.jpg?v=2',
-        color: '#1A6FE3',
-        wash: '#E8F3FF',
+        image: 'images/room-P.png',
+        color: '#1E6CF0',
+        wash: '#E9F4FF',
         traits: ['วางแผนเก่ง', 'โฟกัสดี'],
         personality: 'คุณคิดไวและชอบวางแผนก่อนลงมือทำ เมื่อสนใจเรื่องไหน คุณจะตั้งใจทำจนกว่าจะผ่านไปได้',
         meaning: 'ห้องนี้เก็บความทรงจำจากเครื่องเล่นเกมและหน้าจอคอมพิวเตอร์ ทุกครั้งที่เล่นพลาด คุณกลับมาเริ่มใหม่ให้ดีกว่าเดิมได้'
@@ -2310,9 +2270,9 @@
         zoneNo: '06',
         name: 'Travel Through Tunes',
         subtitle: 'ห้องแห่งหนัง เพลง และเรื่องเล่า',
-        image: 'images/room-R.jpg?v=2',
-        color: '#0E8BC2',
-        wash: '#E6F5FC',
+        image: 'images/room-R.png',
+        color: '#A41CDF',
+        wash: '#F6E9FF',
         traits: ['ละเอียดอ่อน', 'อินกับเรื่องเล่า'],
         personality: 'ความทรงจำของคุณมักผูกกับเพลงและเรื่องเล่า คุณรับรู้ความรู้สึกของคนอื่นได้ดี และจำรายละเอียดของวันธรรมดาได้แม่น',
         meaning: 'ห้องนี้รวมแผ่นซีดี เพลง และหนังจากวัยเด็ก ทำนองเก่า ๆ มักพาความทรงจำในวันนั้นกลับมาได้ทันที'
@@ -2321,9 +2281,9 @@
         zoneNo: '07',
         name: 'Soon to Be Yesterday',
         subtitle: 'ห้องแห่งภาพวัยเด็กและชุดวันวาน',
-        image: 'images/room-Y.jpg?v=2',
-        color: '#E8531C',
-        wash: '#FFEEE7',
+        image: 'images/room-Y.png',
+        color: '#F02E6E',
+        wash: '#FFEBF2',
         traits: ['ช่างจดจำ', 'เป็นตัวของตัวเอง'],
         personality: 'คุณชอบเก็บบันทึกช่วงเวลาสำคัญและจำเรื่องราวที่ผ่านมาได้ดี คุณมีสไตล์ชัดเจนและยอมรับทุกช่วงวัยที่ผ่านมาของตัวเอง',
         meaning: 'ห้องนี้จัดแสดงรูปถ่ายและเสื้อผ้าในวัยเด็ก เพื่อเก็บช่วงเวลาวันนี้ไว้ก่อนจะกลายเป็นเมื่อวาน'
@@ -2411,10 +2371,6 @@
         storyFrame.style.display = 'none';
       }
 
-      document.getElementById('storyDots').innerHTML = slides
-        .map((_, i) => `<span class="${i < currentStoryIdx ? 'done' : i === currentStoryIdx ? 'current' : ''}"></span>`)
-        .join('');
-
       replayAnim(document.getElementById('storyFrame'), 'fade-in');
     }
 
@@ -2450,7 +2406,6 @@
       applyActTheme(q.actNo);
 
       document.getElementById('progressFill').style.width = `${((currentQIdx + 1) / total) * 100}%`;
-      document.getElementById('progressLabel').textContent = `${currentQIdx + 1} / ${total}`;
       document.getElementById('btnBack').textContent = currentQIdx === 0 ? 'หน้าแรก' : 'ย้อนกลับ';
       document.getElementById('questionScene').textContent = q.scene;
       document.getElementById('questionText').textContent = q.text;
