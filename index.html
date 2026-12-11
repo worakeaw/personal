@@ -223,7 +223,7 @@
     }
 
     .nav-drawer.open {
-      display: flex;
+      display: vflex;
       animation: pageIn 0.2s var(--ease-out) both;
     }
 
@@ -1502,6 +1502,35 @@
       line-height: 1.5;
     }
 
+    .soon-modal-box {
+      max-width: 320px;
+      text-align: center;
+      align-items: center;
+      padding: 24px 22px 20px;
+      gap: 10px;
+    }
+
+    .soon-modal-logo {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .soon-modal-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .soon-modal-desc {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--orange);
+      margin-bottom: 6px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
 
       *,
@@ -1533,7 +1562,7 @@
         </button>
 
         <nav class="nav-drawer" id="navLinks">
-          <a href="https://art-gallery-pcshspl.vercel.app/">นิทรรศการ</a>
+          <a href="#" data-exhibition-soon="true">นิทรรศการ</a>
           <a href="#" class="active" id="navCurrentQuiz">แบบทดสอบบุคลิกภาพ</a>
         </nav>
       </header>
@@ -1563,9 +1592,9 @@
 
         <div class="cover-bottom">
           <button class="btn-primary" id="btnStart" type="button">เปิดกล่องความทรงจำ</button>
-          <a href="https://art-gallery-pcshspl.vercel.app/" class="cover-sublink">
-            เข้าชมผลงานนิทรรศการ INNER CHILD 29
-          </a>
+            <a href="#" class="cover-sublink" data-exhibition-soon="true">
+              เข้าชมผลงานนิทรรศการ INNER CHILD 29
+            </a>
         </div>
       </section>
 
@@ -1660,8 +1689,7 @@
         <div class="actions-stack">
           <button class="btn-primary btn-room" id="btnGenerateStory" type="button">บันทึกการ์ดลงสตอรี่</button>
           <div class="actions-row">
-            <a href="https://art-gallery-pcshspl.vercel.app/" target="_blank" rel="noopener noreferrer"
-              class="btn-secondary btn-secondary--accent">ชมนิทรรศการ</a>
+              data-exhibition-soon="true" class="btn-secondary btn-secondary--accent">ชมนิทรรศการ</a>
             <button class="btn-secondary" id="btnRestart" type="button">เล่นอีกครั้ง</button>
           </div>
         </div>
@@ -1719,7 +1747,7 @@
           <span class="st-footer-tag">แบบทดสอบบุคลิกภาพ</span>
         </div>
       </div>
-      <span class="st-footer-sub">นิทรรศการศิลปะ ม.6/2569<br />art-gallery-pcshspl.vercel.app</span>
+      <span class="st-footer-sub">นิทรรศการศิลปะ ม.6/2569<br />เร็ว ๆ นี้</span>
     </div>
   </div>
 
@@ -1739,6 +1767,16 @@
 
       <button class="btn-primary btn-room" id="btnDownloadStory" type="button">บันทึกรูปลงเครื่อง</button>
       <button class="btn-secondary" id="btnShareStory" type="button" style="display: none;">แชร์รูปนี้</button>
+    </div>
+  </div>
+
+  <!-- ================= หน้าต่างแจ้งเตือนนิทรรศการยังไม่เปิด ================= -->
+  <div class="modal-backdrop" id="exhibitionModal">
+    <div class="modal-box soon-modal-box">
+      <img class="soon-modal-logo" src="images/logo.png" alt="INNER CHILD 29" onerror="this.src='images/logo.jpg';" />
+      <p class="soon-modal-title">นิทรรศการยังไม่เปิด</p>
+      <p class="soon-modal-desc">อดใจรอก่อนนะ</p>
+      <button class="btn-primary" id="btnCloseSoonModal" type="button">ตกลง</button>
     </div>
   </div>
 
@@ -2670,10 +2708,26 @@
       if (e.target === storyModal) storyModal.classList.remove('open');
     });
 
+    const exhibitionModal = document.getElementById('exhibitionModal');
+    document.querySelectorAll('[data-exhibition-soon]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        navLinks.classList.remove('open');
+        exhibitionModal.classList.add('open');
+      });
+    });
+    document.getElementById('btnCloseSoonModal').addEventListener('click', () => {
+      exhibitionModal.classList.remove('open');
+    });
+    exhibitionModal.addEventListener('click', (e) => {
+      if (e.target === exhibitionModal) exhibitionModal.classList.remove('open');
+    });
+
     document.getElementById('brandHome').addEventListener('click', (e) => {
       e.preventDefault();
       navLinks.classList.remove('open');
       storyModal.classList.remove('open');
+      exhibitionModal.classList.remove('open');
       applyActTheme(1);
       if (currentScreenName === 'cover') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
