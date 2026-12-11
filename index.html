@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#FAF6EC" />
-  <title>The Little Museum, INNER CHILD 29</title>
+  <title>Personality Quiz คุณคือความทรงจำวัยเด็กแบบไหน — INNER CHILD 29</title>
 
   <!-- ฟอนต์ลายมือเด็กตัวกลม: Fredoka + Mali -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -295,18 +295,24 @@
        1. COVER SCREEN — โปสการ์ดเชิญชมนิทรรศการ (พอดีจอมือถือ 1 หน้า)
     ===================================================== */
     .cover-screen {
-      padding: 20px 24px max(24px, env(safe-area-inset-bottom));
-      justify-content: space-between;
+      padding: 24px 24px max(32px, env(safe-area-inset-bottom));
+      justify-content: center;
       align-items: center;
       text-align: center;
-      gap: 14px;
+      gap: 20px;
     }
 
     .cover-meta-top {
-      font-size: 0.76rem;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78rem;
       font-weight: 500;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+      color: var(--ink-soft);
+      background: var(--paper-soft);
+      border: 1px solid var(--hairline);
+      padding: 5px 14px;
+      border-radius: 99px;
     }
 
     .cover-hero {
@@ -315,14 +321,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 6px 0;
+      padding: 4px 0;
     }
 
     /* วงฮาล์ฟโทนสีฟ้าอ่อน ๆ นุ่ม ๆ ด้านหลังโลโก้แบบงานสกรีนสิ่งพิมพ์ */
     .cover-halftone {
       position: absolute;
-      width: min(76vw, 296px);
-      height: min(76vw, 296px);
+      width: min(82vw, 326px);
+      height: min(82vw, 326px);
       border-radius: 50%;
       background-image: radial-gradient(rgba(40, 169, 245, 0.28) 1.6px, transparent 1.6px);
       background-size: 8px 8px;
@@ -334,8 +340,8 @@
     .cover-logo {
       position: relative;
       z-index: 1;
-      width: min(68vw, 268px);
-      max-height: 31svh;
+      width: min(76vw, 300px);
+      max-height: 36svh;
       height: auto;
       object-fit: contain;
       display: block;
@@ -343,7 +349,7 @@
     }
 
     .cover-copy {
-      max-width: 340px;
+      max-width: 380px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -351,12 +357,12 @@
 
     .cover-title-en {
       font-family: var(--font-display);
-      font-size: 2.05rem;
+      font-size: clamp(2.35rem, 9.2vw, 2.85rem);
       font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.025em;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
       color: var(--ink);
-      margin-bottom: 6px;
+      margin-bottom: 14px;
     }
 
     .cover-title-en .accent-word {
@@ -370,25 +376,33 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 1px;
-      height: 5px;
+      bottom: 2px;
+      height: 6px;
       background: var(--yellow);
       border-radius: 99px;
       z-index: -1;
     }
 
     .cover-title-th {
-      font-size: 0.96rem;
+      font-size: clamp(1.16rem, 4.6vw, 1.32rem);
       font-weight: 600;
+      line-height: 1.45;
       color: var(--orange);
-      margin-bottom: 12px;
+      margin-bottom: 18px;
     }
 
-    .cover-desc {
-      font-size: 0.88rem;
-      line-height: 1.78;
-      color: var(--ink-soft);
-      font-weight: 400;
+    .cover-palette-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .cover-palette-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: block;
     }
 
     .cover-bottom {
@@ -397,23 +411,18 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
-      padding-top: 6px;
+      gap: 14px;
+      padding-top: 4px;
     }
 
     .cover-sublink {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 500;
       color: var(--cobalt);
       text-decoration: none;
       padding: 4px 6px;
       border-bottom: 1px solid rgba(13, 71, 232, 0.3);
       transition: opacity 0.18s ease;
-    }
-
-    .cover-credit {
-      font-size: 0.74rem;
-      color: var(--ink-muted);
     }
 
     /* =====================================================
@@ -1513,7 +1522,7 @@
 
       <!-- ================= HEADER ================= -->
       <header class="site-header">
-        <a href="https://innerchird.vercel.app/index.html" class="brand">
+        <a href="#" class="brand" id="brandHome" aria-label="กลับหน้าแรก">
           <img src="images/logo.png" alt="INNER CHILD 29" onerror="this.src='images/logo.jpg';" />
           <span class="brand-name">INNER CHILD<span>29</span></span>
         </a>
@@ -1524,7 +1533,7 @@
         </button>
 
         <nav class="nav-drawer" id="navLinks">
-          <a href="https://innerchird.vercel.app/index.html">นิทรรศการ</a>
+          <a href="https://art-gallery-pcshspl.vercel.app/">นิทรรศการ</a>
           <a href="#" class="active" id="navCurrentQuiz">แบบทดสอบบุคลิกภาพ</a>
         </nav>
       </header>
@@ -1539,20 +1548,24 @@
         </div>
 
         <div class="cover-copy">
-          <h1 class="cover-title-en">The <span class="accent-word">Little</span> Museum</h1>
-          <p class="cover-title-th">พิพิธภัณฑ์ใบเล็กในกล่องความทรงจำ</p>
-          <p class="cover-desc">
-            คืนก่อนย้ายไปเรียนมหาวิทยาลัย คุณเจอกล่องไม้เก่าใต้เตียง
-            ตอบคำถาม 21 ข้อจากเรื่องราว 3 องก์ เพื่อดูว่าคุณตรงกับห้องไหนในนิทรรศการ
-          </p>
+          <h1 class="cover-title-en">Personality <span class="accent-word">Quiz</span></h1>
+          <p class="cover-title-th">คุณคือความทรงจำวัยเด็กแบบไหน</p>
+          <div class="cover-palette-dots" aria-hidden="true">
+            <span style="background:#D62828"></span>
+            <span style="background:#EC6408"></span>
+            <span style="background:#E09B00"></span>
+            <span style="background:#28A72B"></span>
+            <span style="background:#1E6CF0"></span>
+            <span style="background:#A41CDF"></span>
+            <span style="background:#F02E6E"></span>
+          </div>
         </div>
 
         <div class="cover-bottom">
           <button class="btn-primary" id="btnStart" type="button">เปิดกล่องความทรงจำ</button>
-          <a href="https://innerchird.vercel.app/index.html" class="cover-sublink">
+          <a href="https://art-gallery-pcshspl.vercel.app/" class="cover-sublink">
             เข้าชมผลงานนิทรรศการ INNER CHILD 29
           </a>
-          <span class="cover-credit">21 คำถาม ใช้เวลาประมาณ 3 นาที</span>
         </div>
       </section>
 
@@ -1610,7 +1623,7 @@
       <section class="screen result-screen" id="screen-result">
         <div class="keepsake-card">
           <div class="keepsake-head">
-            <span class="keepsake-brand">The Little Museum</span>
+            <span class="keepsake-brand">Personality Quiz</span>
             <span class="keepsake-zone" id="resZoneText">Zone 01</span>
           </div>
 
@@ -1620,7 +1633,7 @@
 
           <div class="result-intro">ห้องของคุณคือ</div>
           <h2 class="result-name-en" id="resRoomName">Hugs of Memories</h2>
-          <p class="result-name-th" id="resRoomSub">ห้องแห่งน้องเน่าและอ้อมกอด</p>
+          <p class="result-name-th" id="resRoomSub">อ้อมกอดแห่งความทรงจำ</p>
           <div class="result-traits" id="resTraits"></div>
 
           <div class="keepsake-divider" aria-hidden="true"></div>
@@ -1647,7 +1660,7 @@
         <div class="actions-stack">
           <button class="btn-primary btn-room" id="btnGenerateStory" type="button">บันทึกการ์ดลงสตอรี่</button>
           <div class="actions-row">
-            <a href="https://innerchird.vercel.app/index.html" target="_blank" rel="noopener noreferrer"
+            <a href="https://art-gallery-pcshspl.vercel.app/" target="_blank" rel="noopener noreferrer"
               class="btn-secondary btn-secondary--accent">ชมนิทรรศการ</a>
             <button class="btn-secondary" id="btnRestart" type="button">เล่นอีกครั้ง</button>
           </div>
@@ -1660,7 +1673,7 @@
   <!-- ================= การ์ดส่งออกลง IG STORY 9:16 (ซ่อนนอกจอ) ================= -->
   <div class="story-export-stage" id="storyExportNode" aria-hidden="true">
     <div class="st-topbar">
-      <span class="st-museum">The Little Museum</span>
+      <span class="st-museum">Personality Quiz</span>
       <span class="st-zone" id="stZoneText">Zone 01</span>
     </div>
 
@@ -1677,7 +1690,7 @@
       <div class="st-title-block">
         <div class="st-kicker">ห้องของคุณคือ</div>
         <div class="st-title-en" id="stTitleEn">Hugs of Memories</div>
-        <div class="st-title-th" id="stTitleTh">ห้องแห่งน้องเน่าและอ้อมกอด</div>
+        <div class="st-title-th" id="stTitleTh">อ้อมกอดแห่งความทรงจำ</div>
         <div class="st-tags" id="stTags"></div>
       </div>
 
@@ -1706,7 +1719,7 @@
           <span class="st-footer-tag">แบบทดสอบบุคลิกภาพ</span>
         </div>
       </div>
-      <span class="st-footer-sub">นิทรรศการศิลปะ ม.6/2569<br />innerchird.vercel.app</span>
+      <span class="st-footer-sub">นิทรรศการศิลปะ ม.6/2569<br />art-gallery-pcshspl.vercel.app</span>
     </div>
   </div>
 
@@ -2214,7 +2227,7 @@
       H: {
         zoneNo: '01',
         name: 'Hugs of Memories',
-        subtitle: 'ห้องแห่งน้องเน่าและอ้อมกอด',
+        subtitle: 'อ้อมกอดแห่งความทรงจำ',
         image: 'images/room-H.png',
         color: '#D62828',
         wash: '#FDECEC',
@@ -2225,7 +2238,7 @@
       T: {
         zoneNo: '02',
         name: 'Tiny Treasures',
-        subtitle: 'ห้องแห่งตุ๊กตาโมเดลและโลกใบจิ๋ว',
+        subtitle: 'ของล้ำค่าแห่งจิตใจ',
         image: 'images/room-T.png',
         color: '#EC6408',
         wash: '#FFF1E6',
@@ -2236,7 +2249,7 @@
       A: {
         zoneNo: '03',
         name: 'Adventures in Childhood',
-        subtitle: 'ห้องแห่งการละเล่นและการผจญภัย',
+        subtitle: 'ผจญภัยในโลกวัยเยาว์',
         image: 'images/room-A.png',
         color: '#E09B00',
         wash: '#FFF7DF',
@@ -2247,7 +2260,7 @@
       M: {
         zoneNo: '04',
         name: 'Moods with Toys',
-        subtitle: 'ห้องแห่งของเล่นและจินตนาการ',
+        subtitle: 'เรื่องเล่าจากของเล่น',
         image: 'images/room-M.png',
         color: '#28A72B',
         wash: '#EAF9E8',
@@ -2258,7 +2271,7 @@
       P: {
         zoneNo: '05',
         name: 'Enjoy the Pixels',
-        subtitle: 'ห้องแห่งเกมและโลกพิกเซล',
+        subtitle: 'ผ่านเลนส์โลกจำลอง',
         image: 'images/room-P.png',
         color: '#1E6CF0',
         wash: '#E9F4FF',
@@ -2269,7 +2282,7 @@
       R: {
         zoneNo: '06',
         name: 'Travel Through Tunes',
-        subtitle: 'ห้องแห่งหนัง เพลง และเรื่องเล่า',
+        subtitle: 'ท่วงทำนองที่กล่าวขาน',
         image: 'images/room-R.png',
         color: '#A41CDF',
         wash: '#F6E9FF',
@@ -2280,7 +2293,7 @@
       Y: {
         zoneNo: '07',
         name: 'Soon to Be Yesterday',
-        subtitle: 'ห้องแห่งภาพวัยเด็กและชุดวันวาน',
+        subtitle: 'ก่อนวันวานจะผ่านพ้น',
         image: 'images/room-Y.png',
         color: '#F02E6E',
         wash: '#FFEBF2',
@@ -2655,6 +2668,18 @@
     });
     storyModal.addEventListener('click', (e) => {
       if (e.target === storyModal) storyModal.classList.remove('open');
+    });
+
+    document.getElementById('brandHome').addEventListener('click', (e) => {
+      e.preventDefault();
+      navLinks.classList.remove('open');
+      storyModal.classList.remove('open');
+      applyActTheme(1);
+      if (currentScreenName === 'cover') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        switchScreen('cover');
+      }
     });
 
     document.getElementById('btnRestart').addEventListener('click', () => {
