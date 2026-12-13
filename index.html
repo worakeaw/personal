@@ -2389,6 +2389,7 @@
     let userAnswers = {};
     let currentResult = null;
     let isTransitioning = false;
+    let resultTimerId = null;
     let generatedStoryDataUrl = null;
     let generatedStoryBlob = null;
 
@@ -2489,6 +2490,12 @@
     function renderQuestion(direction = 'next') {
       clearFocus();
 
+      if (currentQIdx < 0) currentQIdx = 0;
+      if (currentQIdx >= questions.length) {
+        processResult();
+        return;
+      }
+
       const q = questions[currentQIdx];
       const total = questions.length;
       const theme = actThemes[q.actNo] || actThemes[1];
@@ -2587,67 +2594,68 @@
       }
     });
 
-    // ประมวลผลคะแนน 7 ห้อง -> แสดงห้องที่ชนะ 1 ห้อง (กรณีคะแนนเท่ากัน ตัดสินด้วยข้อล่าสุดที่เลือก)
+    // ประมวลผลคะแนน 7 ห้อง -> แสดงห้องที่ชนะ 1 ห้อง (กรณีคะแนนเท่ากัน ตัดสินด้วย hash คำตอบทั้ง 21 ข้อแบบยุติธรรมทุกหมวด)
     function processResult() {
+      if (resultTimerId) {
+        clearTimeout(resultTimerId);
+        resultTimerId = null;
+      }
+
       const scores = { H: 0, T: 0, A: 0, M: 0, P: 0, R: 0, Y: 0 };
-      const lastHit = { H: 0, T: 0, A: 0, M: 0, P: 0, R: 0, Y: 0 };
       for (const [qId, chosenLetter] of Object.entries(userAnswers)) {
         const roomCode = scoringKey[qId]?.[chosenLetter];
         if (roomCode && Object.prototype.hasOwnProperty.call(scores, roomCode)) {
           scores[roomCode] += 1;
-          const qNum = Number(qId);
-          if (qNum > lastHit[roomCode]) {
-            lastHit[roomCode] = qNum;
-          }
         }
       }
 
-      let winnerCode = priorityOrder[0];
-      let highestScore = -1;
-      let latestHit = -1;
-      for (const code of priorityOrder) {
-          if (
-            scores[code] > highestScore ||
-            (scores[code] === highestScore && lastHit[code] > latestHit)
-          ) {
-            highestScore = scores[code];
-            latestHit = lastHit[code];
-            winnerCode = code;
-          }
+      const highestScore = Math.max(...Object.values(scores));
+      const tied = priorityOrder.filter(code => scores[code] === highestScore);
+
+      let winnerCode = tied[0] || priorityOrder[0];
+      if (tied.length > 1) {
+        let hash = 0;
+        for (let i = 1; i <= questions.length; i++) {
+          const ch = userAnswers[i] ? userAnswers[i].charCodeAt(0) : 0;
+          hash = ((hash * 31) + ch + i) >>> 0;
         }
-
-        currentResult = roomResults[winnerCode];
-        generatedStoryDataUrl = null;
-        generatedStoryBlob = null;
-
-        switchScreen('loading');
-
-        setTimeout(() => {
-          document.documentElement.style.setProperty('--room-color', currentResult.color);
-          document.documentElement.style.setProperty('--room-wash', currentResult.wash);
-
-          switchScreen('result', () => {
-            document.getElementById('resZoneText').textContent = `Zone ${currentResult.zoneNo}`;
-            document.getElementById('resRoomName').textContent = currentResult.name;
-            document.getElementById('resRoomSub').textContent = currentResult.subtitle;
-            document.getElementById('resPersonality').textContent = currentResult.personality;
-            document.getElementById('resMeaning').textContent = currentResult.meaning;
-            setSafeImage(
-              document.getElementById('resImg'),
-              currentResult.image,
-              currentResult.name,
-              currentResult.subtitle,
-              currentResult.color
-            );
-
-            document.getElementById('resTraits').innerHTML = currentResult.traits
-              .map(t => `<span class="trait-pill">${t}</span>`)
-              .join('');
-
-            populateStoryTemplate(currentResult);
-          });
-        }, 1150);
+        winnerCode = tied[hash % tied.length];
       }
+
+      currentResult = roomResults[winnerCode];
+      generatedStoryDataUrl = null;
+      generatedStoryBlob = null;
+
+      switchScreen('loading');
+
+      resultTimerId = setTimeout(() => {
+        resultTimerId = null;
+        if (currentScreenName !== 'loading' || !currentResult) return;
+        document.documentElement.style.setProperty('--room-color', currentResult.color);
+        document.documentElement.style.setProperty('--room-wash', currentResult.wash);
+
+        switchScreen('result', () => {
+          document.getElementById('resZoneText').textContent = `Zone ${currentResult.zoneNo}`;
+          document.getElementById('resRoomName').textContent = currentResult.name;
+          document.getElementById('resRoomSub').textContent = currentResult.subtitle;
+          document.getElementById('resPersonality').textContent = currentResult.personality;
+          document.getElementById('resMeaning').textContent = currentResult.meaning;
+          setSafeImage(
+            document.getElementById('resImg'),
+            currentResult.image,
+            currentResult.name,
+            currentResult.subtitle,
+            currentResult.color
+          );
+
+          document.getElementById('resTraits').innerHTML = currentResult.traits
+            .map(t => `<span class="trait-pill">${t}</span>`)
+            .join('');
+
+          populateStoryTemplate(currentResult);
+        });
+      }, 1150);
+    }
 
       function populateStoryTemplate(res) {
         const exportNode = document.getElementById('storyExportNode');
@@ -2675,6 +2683,11 @@
       const btnShareStory = document.getElementById('btnShareStory');
 
       document.getElementById('btnGenerateStory').addEventListener('click', async () => {
+        if (!currentResult) return;
+        if (typeof html2canvas !== 'function') {
+          alert('ไม่สามารถโหลดตัวสร้างรูปได้ในขณะนี้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง');
+          return;
+        }
         const btn = document.getElementById('btnGenerateStory');
         btn.textContent = 'กำลังจัดทำการ์ด...';
         btn.disabled = true;
@@ -2773,6 +2786,10 @@
 
       document.getElementById('brandHome').addEventListener('click', (e) => {
         e.preventDefault();
+        if (resultTimerId) {
+          clearTimeout(resultTimerId);
+          resultTimerId = null;
+        }
         navLinks.classList.remove('open');
         storyModal.classList.remove('open');
         exhibitionModal.classList.remove('open');
@@ -2785,6 +2802,10 @@
       });
 
       document.getElementById('btnRestart').addEventListener('click', () => {
+        if (resultTimerId) {
+          clearTimeout(resultTimerId);
+          resultTimerId = null;
+        }
         activeStoryChapter = storyChapters.act1;
         currentStoryIdx = 0;
         currentQIdx = 0;
