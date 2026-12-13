@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#FAF6EC" />
+  <meta name="theme-color" content="#f3f0dd" />
   <title>Personality Quiz คุณคือความทรงจำวัยเด็กแบบไหน — INNER CHILD 29</title>
 
   <!-- ฟอนต์ลายมือเด็กตัวกลม: Fredoka + Mali -->
@@ -22,37 +22,56 @@
        ออกแบบให้เรียบ จริงใจ สัมผัสกระดาษ และตรงโทนสีโลโก้จริง
     ===================================================== */
     :root {
-      /* สีกระดาษที่กลืนกับขอบภาพวาดมือทั้งหมดอย่างเป็นธรรมชาติ */
-      --paper: #FAF6EC;
-      --paper-desk: #EFE9DA;
-      --paper-card: #FFFFFF;
-      --paper-soft: #F3EDE0;
+      /* ธีมสีตรงกับเว็บหลัก art-gallery-pcshspl.vercel.app */
+      --wood: #bd9c7a;
+      --sage: #b7c5be;
+      --rose: #d1b4a7;
+      --bg-main: #f3f0dd;
+      --bg-card: #f0e5da;
+      --bg-muted: #ebdebe;
+      --text-primary: #7d6358;
+      --text-secondary: #654d43;
+      --border-color: #bd9c7a;
+      --accent-dark: #7d6358;
+      --accent-hover: #513b32;
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-pill: 9999px;
+      --shadow-soft: 0 8px 24px rgba(83, 56, 43, 0.06);
+      --shadow-card: 0 12px 32px rgba(83, 56, 43, 0.1);
 
-      --ink: #1C1B22;
-      --ink-soft: #524F5E;
-      --ink-muted: #848091;
-      --hairline: rgba(28, 27, 34, 0.11);
-      --hairline-strong: rgba(28, 27, 34, 0.22);
+      /* Semantic aliases */
+      --paper: var(--bg-main);
+      --paper-desk: var(--bg-muted);
+      --paper-card: var(--bg-card);
+      --paper-soft: var(--bg-muted);
 
-      /* โทนสีจริงจากโลโก้ INNER CHILD 29 */
-      --cobalt: #0D47E8;
-      --cobalt-dark: #0935B3;
-      --cobalt-soft: #EBF1FF;
+      --ink: var(--accent-hover);
+      --ink-soft: var(--text-secondary);
+      --ink-muted: #8f776c;
+      --hairline: rgba(189, 156, 122, 0.42);
+      --hairline-strong: rgba(189, 156, 122, 0.72);
 
-      --sky: #28A9F5;
-      --orange: #F25C19;
-      --orange-soft: #FFF0E8;
-      --yellow: #FFC629;
-      --pink: #E8529A;
-      --pink-soft: #FEEBF4;
+      /* โทนสีเน้นจากเว็บหลักและหมวดหมู่ 01-07 */
+      --cobalt: var(--accent-dark);
+      --cobalt-dark: var(--accent-hover);
+      --cobalt-soft: rgba(125, 99, 88, 0.12);
+
+      --sky: #1d63b8;
+      --orange: #e67a26;
+      --orange-soft: rgba(230, 122, 38, 0.14);
+      --yellow: #e5a91e;
+      --pink: #e03567;
+      --pink-soft: rgba(224, 53, 103, 0.14);
 
       /* สีประจำองก์ (ปรับตามองก์ 1 -> 2 -> 3) */
-      --act-color: #0D47E8;
-      --act-wash: #EBF1FF;
+      --act-color: #1d63b8;
+      --act-wash: rgba(29, 99, 184, 0.14);
 
       /* สีประจำห้องผลลัพธ์ */
-      --room-color: #D62828;
-      --room-wash: #FDECEC;
+      --room-color: #d62828;
+      --room-wash: rgba(214, 40, 40, 0.14);
 
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --font-display: 'Fredoka', 'Mali', cursive, sans-serif;
@@ -118,14 +137,14 @@
 
     @media (min-width: 600px) {
       html {
-        background: var(--paper-desk);
+        background: var(--bg-muted);
       }
 
       body {
-        background-color: var(--paper-desk);
+        background-color: var(--bg-muted);
         background-image:
-          radial-gradient(circle at 14% 16%, rgba(40, 169, 245, 0.14) 0%, transparent 42%),
-          radial-gradient(circle at 86% 84%, rgba(255, 198, 41, 0.16) 0%, transparent 44%);
+          radial-gradient(circle at 14% 16%, rgba(183, 197, 190, 0.28) 0%, transparent 42%),
+          radial-gradient(circle at 86% 84%, rgba(209, 180, 167, 0.28) 0%, transparent 44%);
       }
 
       .app-viewport {
@@ -136,16 +155,14 @@
       .zine-sheet {
         max-width: 468px;
         min-height: 820px;
-        border-radius: 20px;
-        border: 1px solid rgba(28, 27, 34, 0.12);
-        box-shadow:
-          0 24px 56px -28px rgba(28, 27, 34, 0.22),
-          0 2px 8px rgba(28, 27, 34, 0.05);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-color);
+        box-shadow: var(--shadow-card);
         overflow: hidden;
       }
     }
 
-    /* ================= MINIMAL HEADER (ไม่กินพื้นที่จอมือถือ) ================= */
+    /* ================= MINIMAL HEADER (ตรงกับแถบบนเว็บหลัก) ================= */
     .site-header {
       position: relative;
       z-index: 40;
@@ -154,8 +171,10 @@
       justify-content: space-between;
       padding: 12px 20px;
       padding-top: max(12px, env(safe-area-inset-top));
-      border-bottom: 1px solid var(--hairline);
-      background: var(--paper);
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(243, 240, 221, 0.94);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
       flex-shrink: 0;
     }
 
@@ -164,22 +183,22 @@
       align-items: center;
       gap: 9px;
       text-decoration: none;
-      color: var(--ink);
+      color: var(--text-primary);
     }
 
     .brand img {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       object-fit: contain;
       display: block;
     }
 
     .brand-name {
       font-family: var(--font-display);
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--cobalt);
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
     }
 
     .brand-name span {
@@ -188,23 +207,25 @@
     }
 
     .header-menu-btn {
-      background: none;
-      border: none;
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
       font-family: var(--font-sans);
       font-size: 0.82rem;
       font-weight: 500;
-      color: var(--ink-soft);
-      padding: 6px 8px;
+      color: var(--text-primary);
+      padding: 6px 12px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      border-radius: 8px;
-      transition: background-color 0.18s ease, color 0.18s ease;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
     .header-menu-btn:active {
-      background: var(--paper-soft);
+      background: var(--accent-dark);
+      color: var(--bg-main);
+      border-color: var(--accent-dark);
     }
 
     .nav-drawer {
@@ -213,38 +234,37 @@
       top: 100%;
       left: 0;
       right: 0;
-      background: var(--paper);
-      border-bottom: 1px solid var(--hairline-strong);
-      padding: 10px 20px 16px;
+      background: var(--bg-main);
+      border-bottom: 1px solid var(--border-color);
+      border-radius: 0 0 24px 24px;
+      padding: 12px 18px 18px;
       flex-direction: column;
-      gap: 2px;
-      box-shadow: 0 14px 28px -18px rgba(28, 27, 34, 0.22);
+      gap: 6px;
+      box-shadow: var(--shadow-card);
       z-index: 60;
     }
 
     .nav-drawer.open {
-      display: vflex;
+      display: flex;
       animation: pageIn 0.2s var(--ease-out) both;
     }
 
     .nav-drawer a {
       text-decoration: none;
-      color: var(--ink-soft);
-      font-size: 0.88rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
       font-weight: 500;
-      padding: 9px 4px;
-      border-bottom: 1px solid rgba(28, 27, 34, 0.06);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
       display: flex;
       justify-content: space-between;
       align-items: center;
-    }
-
-    .nav-drawer a:last-child {
-      border-bottom: none;
+      transition: background-color 0.18s ease, color 0.18s ease;
     }
 
     .nav-drawer a.active {
-      color: var(--cobalt);
+      background: var(--accent-dark);
+      color: var(--bg-main);
       font-weight: 600;
     }
 
@@ -308,11 +328,11 @@
       font-size: 0.78rem;
       font-weight: 500;
       letter-spacing: 0.03em;
-      color: var(--ink-soft);
-      background: var(--paper-soft);
-      border: 1px solid var(--hairline);
+      color: var(--text-secondary);
+      background: var(--bg-muted);
+      border: 1px solid var(--border-color);
       padding: 5px 14px;
-      border-radius: 99px;
+      border-radius: var(--radius-pill);
     }
 
     .cover-hero {
@@ -324,13 +344,13 @@
       padding: 4px 0;
     }
 
-    /* วงฮาล์ฟโทนสีฟ้าอ่อน ๆ นุ่ม ๆ ด้านหลังโลโก้แบบงานสกรีนสิ่งพิมพ์ */
+    /* วงฮาล์ฟโทนโทนอบอุ่นด้านหลังโลโก้ */
     .cover-halftone {
       position: absolute;
       width: min(82vw, 326px);
       height: min(82vw, 326px);
       border-radius: 50%;
-      background-image: radial-gradient(rgba(40, 169, 245, 0.28) 1.6px, transparent 1.6px);
+      background-image: radial-gradient(rgba(189, 156, 122, 0.38) 1.6px, transparent 1.6px);
       background-size: 8px 8px;
       -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 74%);
       mask-image: radial-gradient(circle, #000 52%, transparent 74%);
@@ -345,7 +365,7 @@
       height: auto;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0 8px 18px rgba(13, 71, 232, 0.12));
+      filter: drop-shadow(0 10px 22px rgba(83, 56, 43, 0.14));
     }
 
     .cover-copy {
@@ -366,7 +386,7 @@
     }
 
     .cover-title-en .accent-word {
-      color: var(--cobalt);
+      color: #1d63b8;
       position: relative;
       display: inline-block;
     }
@@ -378,7 +398,7 @@
       right: 0;
       bottom: 2px;
       height: 6px;
-      background: var(--yellow);
+      background: rgba(229, 169, 30, 0.48);
       border-radius: 99px;
       z-index: -1;
     }
@@ -418,11 +438,11 @@
     .cover-sublink {
       font-size: 0.84rem;
       font-weight: 500;
-      color: var(--cobalt);
+      color: var(--text-secondary);
       text-decoration: none;
       padding: 4px 6px;
-      border-bottom: 1px solid rgba(13, 71, 232, 0.3);
-      transition: opacity 0.18s ease;
+      border-bottom: 1px solid var(--border-color);
+      transition: color 0.18s ease, opacity 0.18s ease;
     }
 
     /* =====================================================
@@ -549,7 +569,7 @@
     .quiz-progress-rail {
       width: 100%;
       height: 3.5px;
-      background: rgba(28, 27, 34, 0.08);
+      background: var(--bg-muted);
       flex-shrink: 0;
     }
 
@@ -690,10 +710,9 @@
     .choice-btn {
       width: 100%;
       text-align: left;
-      background: var(--paper-card);
-      border: 1.5px solid rgba(28, 27, 34, 0.14);
-      border-bottom-width: 2.5px;
-      border-radius: 13px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
       padding: 13px 15px;
       font-family: var(--font-sans);
       font-size: 0.9rem;
@@ -707,8 +726,9 @@
       align-items: flex-start;
       gap: 12px;
       opacity: 0;
+      box-shadow: var(--shadow-soft);
       animation: choiceIn 0.28s var(--ease-out) forwards;
-      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.14s ease;
     }
 
     .choice-btn:focus {
@@ -811,7 +831,7 @@
     .loading-bar {
       width: 108px;
       height: 3px;
-      background: rgba(28, 27, 34, 0.1);
+      background: var(--bg-muted);
       border-radius: 99px;
       overflow: hidden;
       margin-top: 4px;
@@ -823,7 +843,7 @@
       width: 45%;
       height: 100%;
       border-radius: 99px;
-      background: linear-gradient(90deg, var(--cobalt), var(--orange));
+      background: linear-gradient(90deg, var(--accent-dark), var(--orange));
       animation: slideBar 1.1s ease-in-out infinite;
     }
 
@@ -846,13 +866,13 @@
     }
 
     .keepsake-card {
-      background: var(--paper);
-      border: 1.5px solid rgba(28, 27, 34, 0.16);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
       border-top: 5px solid var(--room-color);
-      border-radius: 16px;
-      padding: 18px 18px 20px;
+      border-radius: 24px;
+      padding: 20px 18px 20px;
       position: relative;
-      box-shadow: 0 10px 28px -20px rgba(28, 27, 34, 0.25);
+      box-shadow: var(--shadow-card);
     }
 
     .keepsake-head {
@@ -1006,17 +1026,17 @@
       color: var(--ink-muted);
     }
 
-    /* ================= BUTTONS (สะอาด ถนัดนิ้วหัวแม่มือบนมือถือ) ================= */
+    /* ================= BUTTONS (ปุ่มทรงแคปซูลโทนโกโก้ตรงกับเว็บหลัก) ================= */
     .btn-primary {
       width: 100%;
-      min-height: 50px;
-      background: var(--cobalt);
-      color: #FFFFFF;
-      border: 1.5px solid var(--ink);
-      border-radius: 13px;
-      padding: 13px 18px;
+      min-height: 52px;
+      background: var(--accent-dark);
+      color: var(--bg-main);
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 14px 22px;
       font-family: var(--font-sans);
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       font-weight: 600;
       cursor: pointer;
       touch-action: manipulation;
@@ -1025,13 +1045,13 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 3px 0 var(--ink);
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.18s ease;
+      box-shadow: 0 10px 24px rgba(83, 56, 43, 0.2);
+      transition: transform 0.16s var(--ease-out), background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn-primary:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 var(--ink);
+      transform: scale(0.985);
+      background: var(--accent-hover);
     }
 
     .btn-primary:disabled {
@@ -1042,6 +1062,7 @@
 
     .btn-room {
       background: var(--room-color);
+      color: #FFFFFF;
     }
 
     .actions-stack {
@@ -1059,11 +1080,11 @@
     .btn-secondary {
       width: 100%;
       min-height: 46px;
-      background: var(--paper-card);
-      color: var(--ink);
-      border: 1.5px solid rgba(28, 27, 34, 0.18);
-      border-radius: 12px;
-      padding: 11px 12px;
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-pill);
+      padding: 11px 14px;
       font-family: var(--font-sans);
       font-size: 0.85rem;
       font-weight: 500;
@@ -1074,43 +1095,53 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+      box-shadow: var(--shadow-soft);
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
     }
 
     .btn-secondary:active {
       transform: scale(0.985);
-      background: var(--paper-soft);
+      background: var(--bg-muted);
     }
 
     .btn-secondary--accent {
-      color: var(--cobalt);
-      border-color: rgba(13, 71, 232, 0.3);
-      background: var(--cobalt-soft);
+      color: var(--bg-main);
+      border-color: var(--accent-dark);
+      background: var(--accent-dark);
       font-weight: 600;
     }
 
     /* Desktop hover (ไม่ค้างบนหน้าจอสัมผัส) */
     @media (hover: hover) and (pointer: fine) {
       .header-menu-btn:hover {
-        background: var(--paper-soft);
-        color: var(--ink);
+        background: var(--accent-dark);
+        color: var(--bg-main);
+        border-color: var(--accent-dark);
       }
 
       .nav-drawer a:hover {
-        color: var(--cobalt);
+        background: var(--bg-muted);
+        color: var(--accent-hover);
+      }
+
+      .nav-drawer a.active:hover {
+        background: var(--accent-hover);
+        color: var(--bg-main);
       }
 
       .cover-sublink:hover {
-        opacity: 0.72;
+        color: var(--accent-hover);
+        opacity: 0.85;
       }
 
       .btn-back:hover {
-        color: var(--ink);
+        color: var(--accent-hover);
       }
 
       .choice-btn:hover {
         border-color: var(--act-color);
-        background: #FFFDF8;
+        background: #f5ece2;
+        transform: translateY(-1px);
       }
 
       .choice-btn:hover .choice-letter {
@@ -1119,19 +1150,25 @@
       }
 
       .btn-primary:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 4px 0 var(--ink);
+        transform: translateY(-2px);
+        background: var(--accent-hover);
+      }
+
+      .btn-primary.btn-room:hover {
+        background: var(--room-color);
+        filter: brightness(0.92);
       }
 
       .btn-secondary:hover {
-        border-color: var(--ink);
-        background: var(--paper-soft);
+        border-color: var(--accent-dark);
+        background: var(--bg-muted);
+        color: var(--accent-hover);
       }
 
       .btn-secondary--accent:hover {
-        background: var(--cobalt);
-        border-color: var(--cobalt);
-        color: #FFFFFF;
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+        color: var(--bg-main);
       }
     }
 
@@ -1148,7 +1185,7 @@
       background-color: var(--room-color);
       background-image: radial-gradient(rgba(255, 255, 255, 0.22) 2px, transparent 2px);
       background-size: 13px 13px;
-      color: #1C1B22;
+      color: #513b32;
       padding: 22px 24px 18px;
       display: flex;
       flex-direction: column;
@@ -1179,9 +1216,9 @@
       font-family: var(--font-display);
       font-size: 15px;
       font-weight: 700;
-      color: #1C1B22;
-      background: #FFC629;
-      border: 2px solid #1C1B22;
+      color: #513b32;
+      background: #f3f0dd;
+      border: 2px solid #513b32;
       padding: 5px 16px;
       border-radius: 99px;
     }
@@ -1191,10 +1228,10 @@
       z-index: 2;
       width: 100%;
       height: 794px;
-      background: #FAF5E8;
-      border: 2.5px solid #1C1B22;
-      border-radius: 24px;
-      box-shadow: 0 10px 0 rgba(28, 27, 34, 0.24);
+      background: #f3f0dd;
+      border: 2px solid #bd9c7a;
+      border-radius: 28px;
+      box-shadow: 0 12px 32px rgba(83, 56, 43, 0.24);
       padding: 18px 24px 20px;
       display: flex;
       flex-direction: column;
@@ -1210,7 +1247,7 @@
       font-size: 12.5px;
       font-weight: 700;
       letter-spacing: 0.06em;
-      color: #848091;
+      color: #7d6358;
     }
 
     .st-art-box {
@@ -1221,13 +1258,13 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      background: #FAF5E8;
+      background: #f3f0dd;
     }
 
     .st-photo {
       width: 100%;
       height: 100%;
-      background-color: #FAF5E8;
+      background-color: #f3f0dd;
       background-size: contain;
       background-repeat: no-repeat;
       background-position: center;
@@ -1241,7 +1278,7 @@
       font-family: var(--font-hand);
       font-size: 16px;
       font-weight: 600;
-      color: #706B7D;
+      color: #7d6358;
       margin-bottom: 2px;
     }
 
@@ -1250,8 +1287,8 @@
       font-size: 38px;
       font-weight: 700;
       line-height: 1.05;
-      letter-spacing: -0.025em;
-      color: #1C1B22;
+      letter-spacing: -0.02em;
+      color: #513b32;
       margin-bottom: 5px;
     }
 
@@ -1281,7 +1318,7 @@
 
     .st-perf {
       position: relative;
-      border-top: 2px dashed rgba(28, 27, 34, 0.24);
+      border-top: 2px dashed rgba(189, 156, 122, 0.7);
       margin: 4px -24px;
       height: 2px;
     }
@@ -1295,7 +1332,7 @@
       height: 26px;
       border-radius: 50%;
       background: var(--room-color);
-      border: 2.5px solid #1C1B22;
+      border: 2px solid #bd9c7a;
     }
 
     .st-perf::before {
@@ -1313,16 +1350,16 @@
     }
 
     .st-section {
-      background: #FFFFFF;
-      border: 1.5px solid rgba(28, 27, 34, 0.12);
+      background: #f0e5da;
+      border: 1px solid #bd9c7a;
       border-left: 5px solid var(--room-color);
-      border-radius: 13px;
+      border-radius: 16px;
       padding: 13px 16px;
     }
 
     .st-section--meaning {
       background: var(--room-wash);
-      border-color: rgba(28, 27, 34, 0.08);
+      border-color: rgba(189, 156, 122, 0.5);
       border-left: 5px solid var(--room-color);
     }
 
@@ -1336,14 +1373,14 @@
     .st-body {
       font-size: 17.5px;
       line-height: 1.56;
-      color: #1C1B22;
+      color: #513b32;
       font-weight: 400;
     }
 
     .st-meaning-body {
       font-size: 16.5px;
       line-height: 1.54;
-      color: #34313E;
+      color: #654d43;
       font-weight: 400;
     }
 
@@ -1367,8 +1404,8 @@
       width: 52px;
       height: 52px;
       border-radius: 50%;
-      background: #FFFFFF;
-      border: 2px solid #1C1B22;
+      background: #f3f0dd;
+      border: 2px solid #513b32;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1413,7 +1450,7 @@
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: rgba(28, 27, 34, 0.6);
+      background: rgba(81, 59, 50, 0.42);
       backdrop-filter: blur(5px);
       display: flex;
       align-items: center;
@@ -1432,14 +1469,15 @@
     .modal-box {
       width: 100%;
       max-width: 368px;
-      background: var(--paper);
-      border: 1.5px solid var(--ink);
-      border-radius: 18px;
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
       padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 12px;
       max-height: 92svh;
+      box-shadow: var(--shadow-card);
       transform: translateY(12px);
       transition: transform 0.25s var(--ease-out);
     }
@@ -1580,21 +1618,21 @@
           <h1 class="cover-title-en">Personality <span class="accent-word">Quiz</span></h1>
           <p class="cover-title-th">คุณคือความทรงจำวัยเด็กแบบไหน</p>
           <div class="cover-palette-dots" aria-hidden="true">
-            <span style="background:#D62828"></span>
-            <span style="background:#EC6408"></span>
-            <span style="background:#E09B00"></span>
-            <span style="background:#28A72B"></span>
-            <span style="background:#1E6CF0"></span>
-            <span style="background:#A41CDF"></span>
-            <span style="background:#F02E6E"></span>
+            <span style="background:#d62828"></span>
+            <span style="background:#e67a26"></span>
+            <span style="background:#e5a91e"></span>
+            <span style="background:#2d9b34"></span>
+            <span style="background:#1d63b8"></span>
+            <span style="background:#7b2cbf"></span>
+            <span style="background:#e03567"></span>
           </div>
         </div>
 
         <div class="cover-bottom">
           <button class="btn-primary" id="btnStart" type="button">เปิดกล่องความทรงจำ</button>
-            <a href="#" class="cover-sublink" data-exhibition-soon="true">
-              เข้าชมผลงานนิทรรศการ INNER CHILD 29
-            </a>
+          <a href="#" class="cover-sublink" data-exhibition-soon="true">
+            เข้าชมผลงานนิทรรศการ INNER CHILD 29
+          </a>
         </div>
       </section>
 
@@ -1606,7 +1644,7 @@
 
         <div class="story-body" id="storyContent">
           <div class="story-plate" id="storyFrame">
-            <img id="storyImg" src="images/story/story-1-1.gif?v=2" alt="ภาพประกอบเนื้อเรื่อง" />
+            <img id="storyImg" src="images/story/story-1-1.gif?v=4" alt="ภาพประกอบเนื้อเรื่อง" />
           </div>
           <div class="story-caption" id="storyCaption"></div>
           <p class="story-prose" id="storyText"></p>
@@ -1689,7 +1727,7 @@
         <div class="actions-stack">
           <button class="btn-primary btn-room" id="btnGenerateStory" type="button">บันทึกการ์ดลงสตอรี่</button>
           <div class="actions-row">
-              data-exhibition-soon="true" class="btn-secondary btn-secondary--accent">ชมนิทรรศการ</a>
+            data-exhibition-soon="true" class="btn-secondary btn-secondary--accent">ชมนิทรรศการ</a>
             <button class="btn-secondary" id="btnRestart" type="button">เล่นอีกครั้ง</button>
           </div>
         </div>
@@ -1824,9 +1862,9 @@
               <circle cx="2.5" cy="2.5" r="1.4" fill="${accentColor}" fill-opacity="0.16"/>
             </pattern>
           </defs>
-          <rect width="800" height="500" fill="#FAF6EC"/>
+          <rect width="800" height="500" fill="#f3f0dd"/>
           <circle cx="400" cy="250" r="180" fill="url(#p)"/>
-          <text x="400" y="242" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="26" fill="#1C1B22">${title}</text>
+          <text x="400" y="242" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="26" fill="#513b32">${title}</text>
           <text x="400" y="280" text-anchor="middle" font-family="sans-serif" font-weight="500" font-size="16" fill="${accentColor}">${subtitle}</text>
         </svg>
       `;
@@ -1848,14 +1886,14 @@
 
     // โหลดไฟล์ GIF เนื้อเรื่องไว้ล่วงหน้าเพื่อไม่ให้สะดุดตอนเปิดหน้า
     [
-      'images/story/story-1-1.gif?v=2',
-      'images/story/story-1-2.gif?v=2',
-      'images/story/story-1-3.gif?v=2',
-      'images/story/story-2-1.gif?v=2',
-      'images/story/Wave.gif?v=2',
-      'images/story/story-3-1.gif?v=2',
-      'images/story/story-3-2.gif?v=2',
-      'images/story/Bed.gif?v=2'
+      'images/story/story-1-1.gif?v=4',
+      'images/story/story-1-2.gif?v=4',
+      'images/story/story-1-3.gif?v=4',
+      'images/story/story-2-1.gif?v=4',
+      'images/story/Wave.gif?v=4',
+      'images/story/story-3-1.gif?v=4',
+      'images/story/story-3-2.gif?v=4',
+      'images/story/Bed.gif?v=4'
     ].forEach(src => {
       const pre = new Image();
       pre.src = src;
@@ -1865,9 +1903,9 @@
        ธีมสีประจำ 3 องก์ (อ้างอิงโทนสีจริงของโลโก้ INNER CHILD 29)
     ===================================================== */
     const actThemes = {
-      1: { color: '#0D47E8', wash: '#EBF1FF' },
-      2: { color: '#F25C19', wash: '#FFF0E8' },
-      3: { color: '#D9488C', wash: '#FEEBF4' }
+      1: { color: '#1d63b8', wash: 'rgba(29, 99, 184, 0.14)' },
+      2: { color: '#e67a26', wash: 'rgba(230, 122, 38, 0.15)' },
+      3: { color: '#e03567', wash: 'rgba(224, 53, 103, 0.14)' }
     };
 
     function applyActTheme(actNo) {
@@ -1886,17 +1924,17 @@
         nextQIdx: 0,
         slides: [
           {
-            image: 'images/story/story-1-1.gif?v=2',
+            image: 'images/story/story-1-1.gif?v=4',
             caption: 'คืนก่อนย้ายไปเรียนมหาวิทยาลัย',
             text: 'คุณกำลังเก็บของในห้องนอนเพื่อเตรียมย้ายไปเรียนมหาวิทยาลัย\nรอบห้องมีกระเป๋าและกล่องลังวางอยู่'
           },
           {
-            image: 'images/story/story-1-2.gif?v=2',
+            image: 'images/story/story-1-2.gif?v=4',
             caption: 'ใต้เตียง',
             text: 'ระหว่างจัดของ คุณเห็นบางอย่างอยู่ใต้เตียง'
           },
           {
-            image: 'images/story/story-1-3.gif?v=2',
+            image: 'images/story/story-1-3.gif?v=4',
             caption: 'กล่องไม้เก่า',
             text: 'คุณลองลากมันออกมา แล้วเจอกล่องไม้เก่า ๆ ใบหนึ่ง'
           }
@@ -1908,7 +1946,7 @@
         nextQIdx: 6,
         slides: [
           {
-            image: 'images/story/story-2-1.gif?v=2',
+            image: 'images/story/story-2-1.gif?v=4',
             caption: 'ความฝัน',
             text: 'คุณเผลอหลับไป แล้วฝันถึงเพื่อนในวัยเด็ก'
           }
@@ -1920,7 +1958,7 @@
         nextQIdx: 8,
         slides: [
           {
-            image: 'images/story/Wave.gif?v=2',
+            image: 'images/story/Wave.gif?v=4',
             caption: 'ตุ๊กตาตัวโปรด',
             text: 'ระหว่างที่กำลังเล่นด้วยกัน คุณพบว่าพอแตะตุ๊กตาตัวโปรด มันขยับได้'
           }
@@ -1932,7 +1970,7 @@
         nextQIdx: 16,
         slides: [
           {
-            image: 'images/story/story-3-1.gif?v=2',
+            image: 'images/story/story-3-1.gif?v=4',
             caption: 'เสียงเรียกในความฝัน',
             text: 'คุณได้ยินเสียงแม่เรียกให้ตื่นดังแว่วเข้ามา\nเวลาในความฝันใกล้จะหมดลงแล้ว'
           }
@@ -1944,12 +1982,12 @@
         nextQIdx: 20,
         slides: [
           {
-            image: 'images/story/story-3-2.gif?v=2',
+            image: 'images/story/story-3-2.gif?v=4',
             caption: 'หลังตื่นนอน',
             text: 'คุณตื่นขึ้นมาในห้องนอน แล้วหวนนึกถึงความฝันเมื่อครู่'
           },
           {
-            image: 'images/story/Bed.gif?v=2',
+            image: 'images/story/Bed.gif?v=4',
             caption: 'ข้างเตียง',
             text: 'คุณกำลังจะลุกจากเตียง แต่สังเกตเห็นตุ๊กตาตัวโปรดของคุณขยับเล็กน้อย'
           }
@@ -1969,28 +2007,28 @@
     ===================================================== */
     const scoringKey = {
       1: { A: 'H', B: 'T', C: 'A', D: 'M' },
-      2: { A: 'T', B: 'A', C: 'M', D: 'P' },
-      3: { A: 'A', B: 'M', C: 'P', D: 'R' },
-      4: { A: 'M', B: 'P', C: 'R', D: 'Y' },
-      5: { A: 'P', B: 'R', C: 'T', D: 'H' },
-      6: { A: 'R', B: 'Y', C: 'H', D: 'Y' },
+      2: { A: 'P', B: 'R', C: 'Y', D: 'H' },
+      3: { A: 'T', B: 'A', C: 'M', D: 'P' },
+      4: { A: 'R', B: 'Y', C: 'H', D: 'T' },
+      5: { A: 'A', B: 'M', C: 'P', D: 'R' },
+      6: { A: 'Y', B: 'H', C: 'T', D: 'A' },
 
-      7: { A: 'R', B: 'Y', C: 'H', D: 'T' },
-      8: { A: 'Y', B: 'H', C: 'T', D: 'A' },
+      7: { A: 'Y', B: 'H', C: 'T', D: 'A' },
+      8: { A: 'M', B: 'P', C: 'R', D: 'Y' },
       9: { A: 'H', B: 'T', C: 'A', D: 'M' },
-      10: { A: 'T', B: 'A', C: 'M', D: 'P' },
-      11: { A: 'T', B: 'A', C: 'M', D: 'P' },
-      12: { A: 'A', B: 'M', C: 'P', D: 'R' },
-      13: { A: 'M', B: 'P', C: 'R', D: 'Y' },
-      14: { A: 'P', B: 'R', C: 'Y', D: 'H' },
-      15: { A: 'R', B: 'Y', C: 'H', D: 'T' },
-      16: { A: 'Y', B: 'H', C: 'T', D: 'A' },
+      10: { A: 'P', B: 'R', C: 'Y', D: 'H' },
+      11: { A: 'P', B: 'R', C: 'Y', D: 'H' },
+      12: { A: 'T', B: 'A', C: 'M', D: 'P' },
+      13: { A: 'R', B: 'Y', C: 'H', D: 'T' },
+      14: { A: 'A', B: 'M', C: 'P', D: 'R' },
+      15: { A: 'Y', B: 'H', C: 'T', D: 'A' },
+      16: { A: 'M', B: 'P', C: 'R', D: 'Y' },
 
       17: { A: 'H', B: 'T', C: 'A', D: 'M' },
-      18: { A: 'A', B: 'M', C: 'P', D: 'R' },
-      19: { A: 'M', B: 'P', C: 'R', D: 'Y' },
-      20: { A: 'P', B: 'R', C: 'Y', D: 'H' },
-      21: { A: 'Y', B: 'H', C: 'T', D: 'A' }
+      18: { A: 'T', B: 'A', C: 'M', D: 'P' },
+      19: { A: 'R', B: 'Y', C: 'H', D: 'T' },
+      20: { A: 'A', B: 'M', C: 'P', D: 'R' },
+      21: { A: 'M', B: 'P', C: 'R', D: 'Y' }
     };
 
     const priorityOrder = ['H', 'T', 'A', 'M', 'P', 'R', 'Y'];
@@ -1999,103 +2037,103 @@
        3. คำถามทั้ง 21 ข้อ (เรียงลำดับเหตุการณ์ตามเนื้อเรื่องทั้ง 3 องก์)
     ===================================================== */
     const questions = [
-      // องก์ที่ 1 — THE DISCOVERY (ตื่นอยู่: เก็บของ -> เจอกล่องไม้ -> ดูของเก่า -> ก่อนเผลอหลับ)
+      // ACT I — THE DISCOVERY
       {
         id: 1, actNo: 1,
         scene: 'The Discovery',
         image: 'images/questions/q-1.png?v=2',
         text: 'เมื่อพบกล่องไม้เก่า ๆ ที่ซ่อนอยู่ใต้เตียง คุณจะทำอย่างไร?',
         choices: {
-          A: 'นึกถึงช่วงเวลาที่เคยใช้สิ่งของเหล่านี้ร่วมกับคนสำคัญ',
-          B: 'ปัดฝุ่นและสำรวจรายละเอียดของกล่องอย่างระมัดระวัง',
-          C: 'รีบเปิดกล่องทันที เพราะอยากรู้ว่ามีอะไรซ่อนอยู่',
-          D: 'จินตนาการว่ากล่องใบนี้อาจเก็บเรื่องราวอะไรเอาไว้'
+          A: 'นึกถึงคนที่เคยมอบสิ่งของในกล่องให้ และความทรงจำที่มีร่วมกัน',
+          B: 'ค่อย ๆ เปิดดูสิ่งของภายใน พร้อมสำรวจรายละเอียดของแต่ละชิ้น',
+          C: 'รีบค้นหาว่ามีอะไรซ่อนอยู่ในกล่องหรือมีช่องลับหรือไม่',
+          D: 'จินตนาการว่ากล่องใบนี้อาจเป็นสมบัติลับที่เก็บเรื่องราวมหัศจรรย์เอาไว้'
         }
       },
       {
         id: 2, actNo: 1,
         scene: 'The Discovery',
         image: 'images/questions/q-2.png?v=2',
-        text: 'เมื่อพบตุ๊กตาตัวโปรดและของเล่นเก่ามากมาย คุณจะสนใจสิ่งใดเป็นพิเศษ?',
+        text: 'เมื่อเปิดกล่องออก คุณพบของเล่นเก่ามากมาย คุณจะสนใจสิ่งใดเป็นพิเศษ?',
         choices: {
-          A: 'สำรวจรอยเย็บและรายละเอียดเล็ก ๆ บนตุ๊กตา',
-          B: 'ค้นหาของเล่นอื่น ๆ ที่อาจซ่อนอยู่ใต้กองของในกล่อง',
-          C: 'นำตุ๊กตามาจัดวางและจินตนาการเป็นฉากเรื่องราว',
-          D: 'หยิบเครื่องเล่นเกมเก่าขึ้นมาลองเปิดดู'
+          A: 'หยิบเครื่องเล่นเกมเก่าขึ้นมาลองเปิดดู เผื่อจะได้กลับไปเล่นเกมที่เคยชอบ',
+          B: 'มองหาของเล่นที่เกี่ยวข้องกับภาพยนตร์ การ์ตูน หรือเพลงที่เคยชื่นชอบ',
+          C: 'สำรวจรูปถ่าย เสื้อผ้า และสิ่งของที่ช่วยให้ย้อนนึกถึงช่วงเวลาที่ผ่านมา',
+          D: 'หยิบตุ๊กตาตัวโปรดขึ้นมากอด เพราะคิดถึงความรู้สึกอบอุ่นในวัยเด็ก'
         }
       },
       {
         id: 3, actNo: 1,
         scene: 'The Discovery',
         image: 'images/questions/q-3.png?v=2',
-        text: 'เมื่อพบรูปถ่ายของตัวเองกับเพื่อนในวัยเด็ก คุณจะทำอะไร?',
+        text: 'ขณะที่กำลังค้นหาของในกล่อง คุณเอื้อมมือล้วงไปใต้กล่องและพบรูปถ่ายของตัวเองกับเพื่อนในวัยเด็ก คุณจะทำอะไร?',
         choices: {
-          A: 'ค้นหาสิ่งของอื่น ๆ ที่เกี่ยวข้องกับวันนั้น',
-          B: 'จินตนาการว่าตอนนั้นทั้งสองคนกำลังเล่นอะไรกัน',
-          C: 'ลองเปิดเครื่องเล่นเกมเก่า เพราะอาจเป็นเกมที่เคยเล่นด้วยกัน',
-          D: 'ฮัมเพลงที่คิดว่าเคยฟังหรือร้องเล่นด้วยกันในวันนั้น'
+          A: 'มองหาของสะสมหรือสิ่งของชิ้นเล็ก ๆ ที่อาจอยู่ในภาพวันนั้น',
+          B: 'อยากกลับไปยังสถานที่ในภาพ เพื่อสัมผัสบรรยากาศเดิมอีกครั้ง',
+          C: 'จินตนาการว่าตอนนั้นทั้งสองคนกำลังเล่นของเล่นอะไร',
+          D: 'นึกถึงเกมที่เคยเล่นด้วยกัน แล้วลองกลับไปเปิดเล่นอีกครั้ง'
         }
       },
       {
         id: 4, actNo: 1,
         scene: 'The Discovery',
         image: 'images/questions/q-4.png?v=2',
-        text: 'หากกำลังนึกถึงวันที่มีความสุขในวัยเด็ก คุณจะนึกถึงอะไรเป็นพิเศษ?',
+        text: 'เมื่อมองรูปถ่ายใบนั้น ความทรงจำในวัยเด็กเริ่มย้อนกลับมา คุณนึกถึงอะไรเป็นพิเศษ?',
         choices: {
-          A: 'เรื่องราวสนุก ๆ ที่เคยสร้างขึ้นจากจินตนาการของตัวเองและเพื่อน',
-          B: 'เกมหรือกิจกรรมที่เคยเล่นด้วยกัน',
-          C: 'เพลงหรือเสียงหัวเราะที่ทำให้จดจำวันนั้นได้',
-          D: 'รายละเอียดของรูปถ่าย เสื้อผ้า และบรรยากาศในวันนั้น'
+          A: 'เพลงประกอบภาพยนตร์หรือการ์ตูนที่เคยฟังและชื่นชอบ',
+          B: 'ภาพถ่าย เสื้อผ้า และบรรยากาศที่บันทึกช่วงเวลานั้นเอาไว้',
+          C: 'ความรู้สึกอบอุ่นจากการได้อยู่กับครอบครัวหรือเพื่อนที่รัก',
+          D: 'ของเล่นชิ้นเล็ก ๆ หรือของสะสมที่เป็นส่วนหนึ่งของวันนั้น'
         }
       },
       {
         id: 5, actNo: 1,
         scene: 'The Discovery',
         image: 'images/questions/q-5.png?v=2',
-        text: 'เมื่อได้สัมผัสตุ๊กตาตัวโปรดอีกครั้ง คุณจะทำอะไร?',
+        text: 'ในระหว่างที่กำลังย้อนดูความทรงจำ คุณเปิดตู้เสื้อผ้าเก่า ๆ และพบตุ๊กตาตัวโปรดที่เคยอยู่ด้วยกันมาตลอด คุณจะทำอะไร?',
         choices: {
-          A: 'นึกถึงเกมที่เคยเล่นกับตุ๊กตาตัวนี้ในวัยเด็ก',
-          B: 'นึกถึงเพลงที่เคยร้องเล่นกับตุ๊กตาตัวนี้',
-          C: 'สังเกตร่องรอยและรายละเอียดที่เปลี่ยนไปของตุ๊กตาตัวเดิม',
-          D: 'กอดตุ๊กตาตัวโปรดไว้แน่น ๆ เพราะรู้สึกผูกพันกับมัน'
+          A: 'พาตุ๊กตาออกไปสำรวจสถานที่ต่าง ๆ เหมือนกำลังออกผจญภัยด้วยกัน',
+          B: 'จินตนาการว่าตุ๊กตามีบุคลิกและเรื่องราวเป็นของตัวเอง',
+          C: 'อยากลองเล่นเกมหรือเกมจำลองที่เกี่ยวข้องกับตุ๊กตาตัวนี้',
+          D: 'นึกถึงเพลงหรือภาพยนตร์ที่เคยเล่นหรือดูไปพร้อมกับตุ๊กตาตัวนี้'
         }
       },
       {
         id: 6, actNo: 1,
         scene: 'The Discovery',
-        image: 'images/questions/q-20.png?v=2', // จากไฟล์ 20v1.png (ข้อ 20 เดิม)
-        text: 'ก่อนจะเผลอหลับไป คุณอยากทำอะไรเป็นสิ่งสุดท้าย?',
+        image: 'images/questions/q-20.png?v=2',
+        text: 'เวลาผ่านไปจนดึก คุณเริ่มรู้สึกง่วง แต่ยังไม่อยากวางตุ๊กตาตัวนั้นลง ก่อนจะหลับไป คุณจะทำอะไรเป็นสิ่งสุดท้าย?',
         choices: {
-          A: 'ฮัมเพลงเบา ๆ ให้ตัวเองและตุ๊กตาฟังจนเผลอหลับไป',
-          B: 'มองภาพถ่ายของตัวเองกับเพื่อน แล้วจดจำรายละเอียดของวันนั้นไว้',
-          C: 'กอดตุ๊กตาตัวโปรดเอาไว้ เพราะรู้สึกอบอุ่นและปลอดภัย',
-          D: 'มองตุ๊กตาตัวโปรดอีกครั้งและจดจำภาพนี้ไว้เป็นความทรงจำก่อนหลับ'
+          A: 'มองภาพถ่ายเก่า ๆ และย้อนนึกถึงเรื่องราวที่เกิดขึ้นในวันนั้น',
+          B: 'กอดตุ๊กตาตัวโปรดเอาไว้ เพราะรู้สึกอบอุ่นและปลอดภัย',
+          C: 'จัดวางของสะสมชิ้นโปรดไว้ข้างเตียง ก่อนจะหลับไป',
+          D: 'จินตนาการถึงการผจญภัยครั้งใหม่ที่อาจเกิดขึ้นในวันพรุ่งนี้'
         }
       },
 
-      // องก์ที่ 2 — THE CHILDHOOD (ในฝัน: เจอเพื่อน -> เริ่มเล่น -> แตะตุ๊กตาขยับได้ -> เล่นด้วยกัน)
+      // ACT II — THE CHILDHOOD
       {
         id: 7, actNo: 2,
         scene: 'The Childhood',
         image: 'images/questions/q-6.png?v=2',
-        text: 'เมื่อได้กลับมาเห็นเพื่อนในวัยเด็กอีกครั้ง คุณจะทำอย่างไร?',
+        text: 'เมื่อคุณเจอกับเพื่อนในวัยเด็กอีกครั้ง คุณจะทำอย่างไร?',
         choices: {
-          A: 'ฮัมเพลงหรือร้องทักทายด้วยทำนองที่เคยร้องเล่นด้วยกัน',
-          B: 'ถ่ายภาพคู่กับเพื่อนเพื่อเก็บช่วงเวลาที่ได้กลับมาพบกันอีกครั้ง',
-          C: 'รีบเข้าไปทักทายด้วยความดีใจ เพราะคิดถึงช่วงเวลาที่เคยอยู่ด้วยกัน',
-          D: 'สังเกตสีหน้า ท่าทาง และรายละเอียดของเพื่อนที่ไม่ได้พบกันมานาน'
+          A: 'ถ่ายภาพคู่กันเพื่อเก็บช่วงเวลาที่ได้กลับมาพบกันอีกครั้ง',
+          B: 'รีบเข้าไปทักทายและพูดคุยถึงเรื่องราวที่เคยมีร่วมกัน',
+          C: 'สังเกตว่ารายละเอียดเล็ก ๆ ของเพื่อนเปลี่ยนไปจากเดิมอย่างไรบ้าง',
+          D: 'ชวนกันออกไปเดินเล่นหรือทำกิจกรรมสนุก ๆ เหมือนสมัยเด็ก'
         }
       },
       {
         id: 8, actNo: 2,
         scene: 'The Childhood',
         image: 'images/questions/q-7.png?v=2',
-        text: 'หากได้กลับมาเล่นกับเพื่อนในวัยเด็กอีกครั้ง คุณอยากเริ่มเล่นอะไร?',
+        text: 'หลังจากทักทายกันเรียบร้อย คุณและเพื่อนได้กลับมาเล่นด้วยกันอีกครั้ง คุณอยากเริ่มเล่นอะไร?',
         choices: {
-          A: 'แต่งตัวให้ตุ๊กตาและจัดแฟชั่นโชว์ พร้อมถ่ายภาพเก็บไว้',
-          B: 'เล่นบ้านตุ๊กตาและสร้างเรื่องราวของครอบครัวหรือกลุ่มเพื่อน',
-          C: 'จัดเรียงเครื่องประดับและของจิ๋วเป็นร้านขายของ',
-          D: 'สร้างเกมตามหาสมบัติโดยซ่อนของเล่นไว้ตามมุมต่าง ๆ'
+          A: 'เล่นบ้านตุ๊กตาและสร้างเรื่องราวของครอบครัวหรือตัวละครต่าง ๆ',
+          B: 'เปิดเครื่องเล่นเกมเก่าและชวนกันแข่งขันทำคะแนน',
+          C: 'เปิดเพลงที่ชอบแล้วร้อง เต้น หรือแสดงโชว์ด้วยกัน',
+          D: 'แต่งตัวให้ตุ๊กตาและจัดแฟชั่นโชว์ พร้อมถ่ายภาพเก็บไว้'
         }
       },
       {
@@ -2106,105 +2144,105 @@
         choices: {
           A: 'พูดคุยกับตุ๊กตาเหมือนเป็นเพื่อนคนหนึ่งและชวนมาเล่นด้วยกัน',
           B: 'สังเกตการเคลื่อนไหวและรายละเอียดของตุ๊กตาอย่างใกล้ชิด',
-          C: 'ทดลองสัมผัสตุ๊กตาในตำแหน่งต่าง ๆ เพื่อค้นพบความสามารถของมัน',
-          D: 'จินตนาการบุคลิกและตั้งเสียงพูดให้ตุ๊กตาเหมือนเป็นตัวละครในเรื่อง'
+          C: 'ทดลองสัมผัสตุ๊กตาในตำแหน่งต่าง ๆ เพื่อค้นหาความสามารถของมัน',
+          D: 'จินตนาการว่าตุ๊กตามีชีวิตและกำลังจะเริ่มต้นการผจญภัยของตัวเอง'
         }
       },
       {
         id: 10, actNo: 2,
         scene: 'The Childhood',
         image: 'images/questions/q-16.png?v=2',
-        text: 'เมื่อรู้ว่าของเล่นมีชีวิตเฉพาะตอนที่คุณสัมผัส คุณจะทำอย่างไร?',
+        text: 'เมื่อรู้ว่าของเล่นมีชีวิตเฉพาะตอนที่คุณสัมผัส คุณจะทำอย่างไรต่อ?',
         choices: {
-          A: 'สังเกตการเปลี่ยนแปลงเล็ก ๆ น้อย ๆ ของตุ๊กตาเมื่อสัมผัสและปล่อยมือ',
-          B: 'ทดลองแตะของเล่นหลาย ๆ ชิ้นเพื่อดูว่าแต่ละตัวจะมีท่าทางอย่างไร',
-          C: 'จินตนาการว่าของเล่นแต่ละตัวมีบุคลิกและเรื่องราวของตัวเอง',
-          D: 'คิดเกมที่ให้เพื่อนผลัดกันแตะของเล่นเพื่อทำภารกิจให้สำเร็จ'
+          A: 'ทดลองใช้เทคโนโลยีหรือเกมเพื่อดูว่าของเล่นแต่ละตัวตอบสนองอย่างไร',
+          B: 'เปิดเพลงหรือร้องเพลงให้ของเล่นแต่ละตัว พร้อมจินตนาการว่ากำลังมีชีวิตอยู่',
+          C: 'บันทึกภาพการเปลี่ยนแปลงของของเล่นเอาไว้ เพื่อเก็บเป็นเรื่องราวสุดพิเศษ',
+          D: 'แตะของเล่นแต่ละตัวและพูดคุยกับพวกมันเหมือนเพื่อนที่มีชีวิตจริง'
         }
       },
       {
         id: 11, actNo: 2,
         scene: 'The Childhood',
         image: 'images/questions/q-9.png?v=2',
-        text: 'หากกำลังสร้างบ้านให้กับตุ๊กตา คุณจะมีส่วนร่วมอย่างไร?',
+        text: 'เมื่อของเล่นทุกชิ้นมีชีวิตขึ้นมา คุณและเพื่อนจึงตัดสินใจสร้างบ้านให้พวกมัน คุณจะมีส่วนร่วมอย่างไร?',
         choices: {
-          A: 'ตกแต่งบ้านด้วยสิ่งของชิ้นเล็ก ๆ ให้ดูสวยงามและมีรายละเอียดครบถ้วน',
-          B: 'ออกค้นหาวัสดุหรือของเล่นอื่น ๆ มาสร้างบ้านเพิ่มเติม',
-          C: 'สร้างบ้านในรูปแบบที่ไม่เหมือนใคร เช่น บ้านลอยฟ้าหรือปราสาทในเทพนิยาย',
-          D: 'กำหนดกติกาและภารกิจให้เพื่อนช่วยกันสร้างบ้านให้สำเร็จ'
+          A: 'ทดลองสร้างบ้านตามในเกมจำลองการออกแบบหรือเกมสร้างเมือง',
+          B: 'เปิดเพลงหรือภาพยนตร์ที่ชอบไปด้วยพร้อมกับตกแต่งบ้าน',
+          C: 'ถ่ายภาพผลงานและเก็บแบบบ้านไว้เป็นความทรงจำ',
+          D: 'ออกแบบบ้านให้น่าอยู่ เพื่อให้ตุ๊กตาทุกตัวมีพื้นที่ใช้ชีวิตร่วมกัน'
         }
       },
       {
         id: 12, actNo: 2,
         scene: 'The Childhood',
         image: 'images/questions/q-10.png?v=2',
-        text: 'หากได้สร้างการผจญภัยจากของเล่น คุณจะเลือกแนวทางแบบใด?',
+        text: 'เมื่อสร้างบ้านเสร็จแล้ว ตุ๊กตาตัวหนึ่งชวนคุณออกไปสำรวจโลกภายนอก คุณจะเริ่มต้นการผจญภัยอย่างไร?',
         choices: {
-          A: 'กำหนดเส้นทางให้รถของเล่นเดินทางผ่านสิ่งกีดขวางต่าง ๆ',
-          B: 'สร้างโลกแฟนตาซีที่มีตัวละครและเรื่องราวเป็นของตัวเอง',
-          C: 'ตั้งภารกิจและด่านต่าง ๆ ให้เหมือนกำลังเล่นเกมผจญภัย',
-          D: 'แต่งเพลงหรือร้องเพลงประกอบการเดินทางของเหล่าตุ๊กตา'
+          A: 'สร้างแผนที่และจัดวางสิ่งของชิ้นเล็ก ๆ ให้เป็นเส้นทางผจญภัย',
+          B: 'กำหนดเส้นทางให้รถของเล่นเดินทางผ่านสิ่งกีดขวางต่าง ๆ',
+          C: 'สร้างโลกแฟนตาซีที่มีตัวละครและเรื่องราวเป็นของตัวเอง',
+          D: 'ตั้งภารกิจและด่านต่าง ๆ ให้เหมือนกำลังเล่นเกมผจญภัย'
         }
       },
       {
         id: 13, actNo: 2,
         scene: 'The Childhood',
         image: 'images/questions/q-11.png?v=2',
-        text: 'เมื่อมีคีย์บอร์ดและตุ๊กตาอยู่ตรงหน้า คุณอยากทำอะไร?',
+        text: 'หลังจากออกผจญภัยกลับมา คุณพบคีย์บอร์ดเก่าวางอยู่ในห้อง คุณอยากทำอะไรกับมันและตุ๊กตาที่อยู่ตรงหน้า?',
         choices: {
-          A: 'คิดเรื่องราวและบทบาทให้ตุ๊กตาแต่ละตัวเพื่อจัดการแสดง',
-          B: 'สร้างเกมทายลำดับเสียงหรือกดปุ่มตามรูปแบบที่กำหนด',
-          C: 'เล่นทำนองเพลงและชวนตุ๊กตาทุกตัวเต้นไปตามจังหวะ',
-          D: 'จัดเสื้อผ้าและท่าทางของตุ๊กตาให้สวยงามเหมือนการถ่ายแบบ'
+          A: 'เล่นทำนองเพลงที่ชื่นชอบให้ตุ๊กตาฟัง เหมือนกำลังจัดคอนเสิร์ตเล็ก ๆ',
+          B: 'บันทึกภาพหรือวิดีโอช่วงเวลาที่กำลังเล่นดนตรีเอาไว้',
+          C: 'เล่นดนตรีให้ตุ๊กตาตัวโปรดฟังเหมือนกำลังใช้เวลาร่วมกับเพื่อนคนหนึ่ง',
+          D: 'จัดวางตุ๊กตาและเครื่องประดับชิ้นเล็ก ๆ ให้กลายเป็นเวทีคอนเสิร์ตขนาดจิ๋ว'
         }
       },
       {
         id: 14, actNo: 2,
         scene: 'The Childhood',
         image: 'images/questions/q-12.png?v=2',
-        text: 'หากได้แข่งขันเล่นเกมกับเพื่อน คุณจะชอบกิจกรรมแบบไหน?',
+        text: 'เมื่อเพื่อนเห็นว่าคุณกำลังสนุกกับการเล่น จึงชวนมาแข่งขันกัน คุณจะท้าเพื่อนแข่งอะไร?',
         choices: {
-          A: 'เล่นเกมแก้ปริศนาหรือเกมที่ต้องใช้คะแนนและการวางแผน',
-          B: 'แข่งขันร้องเพลงหรือทำจังหวะให้ตรงกับทำนอง',
-          C: 'แข่งขันแต่งตัวตุ๊กตาและจัดท่าถ่ายภาพให้สวยที่สุด',
-          D: 'เล่นเกมเป็นทีมกับเพื่อนและช่วยกันทำภารกิจให้สำเร็จ'
+          A: 'แข่งขันวิ่งหรือทำภารกิจที่ต้องใช้ความคล่องตัวและความรวดเร็ว',
+          B: 'เล่นเกมสมมติบทบาทที่ทุกคนต้องช่วยกันสร้างเรื่องราวให้สำเร็จ',
+          C: 'แข่งขันเล่นวิดีโอเกมเพื่อทำคะแนนหรือพิชิตด่านให้ได้มากที่สุด',
+          D: 'แข่งขันร้องเพลงหรือทำจังหวะให้ตรงกับทำนอง'
         }
       },
       {
         id: 15, actNo: 2,
         scene: 'The Childhood',
         image: 'images/questions/q-13.png?v=2',
-        text: 'เมื่อพบของสะสมและสิ่งของชิ้นเล็ก ๆ มากมาย คุณจะทำอะไร?',
+        text: 'หลังจากเล่นด้วยกันมาทั้งวัน คุณและเพื่อนกลับมาพบของสะสมและสิ่งของชิ้นเล็ก ๆ ที่อยู่ในลังกระดาษเก่า ๆ คุณจะนำของเหล่านั้นไปทำอะไรต่อ?',
         choices: {
-          A: 'ร้องเพลงหรือฮัมทำนองไปพร้อมกับจัดของเล่นต่าง ๆ',
-          B: 'นำของสะสมมาจัดเป็นฉากและถ่ายภาพเก็บไว้',
-          C: 'เลือกของชิ้นหนึ่งที่มีความหมาย เพราะทำให้นึกถึงเพื่อนและช่วงเวลาที่เคยเล่นด้วยกัน',
-          D: 'แยกของสะสมตามสี ขนาด หรือรูปร่าง พร้อมสังเกตว่ามีชิ้นไหนหายไปหรือไม่'
+          A: 'นำสิ่งของเหล่านั้นมาจัดทำสมุดภาพหรือกล่องเก็บความทรงจำ',
+          B: 'เลือกของชิ้นหนึ่งที่มีความหมาย เพราะทำให้นึกถึงคนสำคัญในวัยเด็ก',
+          C: 'แยกของสะสมตามสี ขนาด หรือรูปร่าง พร้อมสังเกตรายละเอียดของแต่ละชิ้น',
+          D: 'ซ่อนสิ่งของบางชิ้นไว้ แล้วชวนเพื่อนออกตามหาสมบัติ'
         }
       },
       {
         id: 16, actNo: 2,
         scene: 'The Childhood',
         image: 'images/questions/q-14.png?v=2',
-        text: 'หากได้แต่งตัวให้ตุ๊กตา คุณจะสนุกกับส่วนไหนมากที่สุด?',
+        text: 'ก่อนการเล่นจะจบลง คุณและเพื่อนตัดสินใจจัดแฟชั่นโชว์ให้เหล่าตุ๊กตา คุณจะสนุกกับส่วนไหนมากที่สุด?',
         choices: {
-          A: 'เลือกชุดและจัดท่าทางตุ๊กตาเพื่อถ่ายภาพแฟชั่นโชว์',
-          B: 'จัดงานเลี้ยงน้ำชาให้ตุ๊กตาและเพื่อน ๆ ได้นั่งเล่นด้วยกัน',
-          C: 'ปรับเสื้อผ้าและเครื่องประดับชิ้นเล็ก ๆ ให้พอดีและสวยงาม',
-          D: 'สร้างภารกิจตามหาชุดลับหรือเครื่องประดับที่ซ่อนอยู่ในห้อง'
+          A: 'กำหนดบทบาทและเรื่องราวให้ตุ๊กตาแต่ละตัวผ่านเสื้อผ้าที่เลือก',
+          B: 'สร้างตัวละครในเกมแต่งตัวและทดลองออกแบบแฟชั่นในโลกดิจิทัล',
+          C: 'แต่งตัวตุ๊กตาให้เหมือนตัวละครจากภาพยนตร์หรือการ์ตูนที่ชื่นชอบ',
+          D: 'เลือกชุดและจัดท่าทางตุ๊กตาเพื่อถ่ายภาพแฟชั่นโชว์เก็บไว้'
         }
       },
 
-      // องก์ที่ 3 — THE AWAKENING (ใกล้ตื่น -> ช่วงเวลาสุดท้าย -> บอกลา -> ตื่นขึ้นจริง)
+      // ACT III — THE AWAKENING
       {
         id: 17, actNo: 3,
         scene: 'The Awakening',
         image: 'images/questions/q-15.png?v=2',
-        text: 'หากต้องสร้างบ้านหลังสุดท้ายให้ตุ๊กตา คุณจะเลือกทำอะไร?',
+        text: 'ก่อนที่ความฝันจะจบลง คุณและเพื่อนตัดสินใจสร้างบ้านหลังสุดท้ายให้ตุ๊กตาทุกตัว คุณจะสร้างแบบไหน?',
         choices: {
-          A: 'ชวนเพื่อนช่วยกันสร้างบ้านที่ทุกตัวอยู่ร่วมกันอย่างมีความสุข',
-          B: 'ตามหาของตกแต่งชิ้นเล็ก ๆ เพื่อทำให้บ้านสมบูรณ์ที่สุด',
-          C: 'ออกสำรวจรอบห้องเพื่อหาวัสดุใหม่ ๆ มาสร้างบ้าน',
+          A: 'สร้างบ้านที่มีพื้นที่สำหรับตุ๊กตาทุกตัว เพื่อให้ทุกตัวอยู่ร่วมกันอย่างมีความสุข',
+          B: 'ตกแต่งบ้านด้วยเฟอร์นิเจอร์และของจิ๋วให้ครบถ้วนทุกรายละเอียด',
+          C: 'ออกสำรวจรอบห้องเพื่อหาวัสดุใหม่ ๆ มาสร้างบ้านให้สำเร็จ',
           D: 'ออกแบบบ้านในจินตนาการให้มีห้องลับและสิ่งมหัศจรรย์ต่าง ๆ'
         }
       },
@@ -2212,48 +2250,48 @@
         id: 18, actNo: 3,
         scene: 'The Awakening',
         image: 'images/questions/q-17.png?v=2',
-        text: 'หากมีเวลาเล่นกับเพื่อนอีกเพียงหนึ่งเกม คุณจะเลือกทำอะไร?',
+        text: 'เมื่อสร้างบ้านเสร็จแล้ว เพื่อนบอกว่านี่อาจเป็นเกมสุดท้ายก่อนที่ทุกคนจะต้องแยกย้าย คุณจะเลือกเล่นอะไรเป็นครั้งสุดท้าย?',
         choices: {
-          A: 'สร้างด่านผจญภัยสุดท้ายที่ต้องช่วยกันผ่านให้สำเร็จ',
-          B: 'แต่งเรื่องราวการเดินทางครั้งสุดท้ายของเหล่าตุ๊กตา',
-          C: 'เล่นเกมด่านสุดท้ายเพื่อทำคะแนนให้ดีที่สุด',
-          D: 'ร้องเพลงที่ชอบด้วยกันก่อนจบการเล่นในวันนี้'
+          A: 'สร้างเกมปริศนาจากของสะสมและสิ่งของชิ้นเล็ก ๆ ที่มีอยู่',
+          B: 'ออกไปทำกิจกรรมหรือผจญภัยด้วยกันเป็นครั้งสุดท้าย',
+          C: 'สร้างเรื่องราวการเดินทางครั้งสุดท้ายของเหล่าตุ๊กตา',
+          D: 'เล่นเกมด่านสุดท้ายเพื่อทำคะแนนให้ดีที่สุด'
         }
       },
       {
         id: 19, actNo: 3,
         scene: 'The Awakening',
         image: 'images/questions/q-18.png?v=2',
-        text: 'หากต้องสร้างฉากสุดท้ายจากของเล่นทั้งหมด คุณจะเลือกทำอย่างไร?',
+        text: 'เมื่อการเล่นครั้งสุดท้ายสิ้นสุดลง คุณอยากสร้างภาพความทรงจำสุดท้ายของวันนี้อย่างไร?',
         choices: {
-          A: 'สร้างเรื่องราวและจัดวางตัวละครให้กลายเป็นฉากหนึ่งในจินตนาการ',
-          B: 'วางของเล่นเป็นลำดับและสร้างปริศนาให้เพื่อนลองเล่น',
-          C: 'เปิดเพลงหรือเล่นทำนองที่ทำให้ของเล่นทุกตัวเหมือนกำลังเต้นอยู่ด้วยกัน',
-          D: 'จัดวางของเล่นให้สวยงามและถ่ายภาพเก็บไว้เป็นความทรงจำ'
+          A: 'เลือกเพลงประกอบที่ชอบเพื่อสร้างบรรยากาศให้ฉากนั้นเหมือนภาพยนตร์',
+          B: 'จัดวางของเล่นให้สวยงามและถ่ายภาพเก็บไว้เป็นความทรงจำ',
+          C: 'จัดของเล่นให้อยู่ร่วมกันเหมือนเป็นกลุ่มเพื่อนที่กำลังใช้เวลาร่วมกัน',
+          D: 'จัดเรียงของเล่นแต่ละชิ้นอย่างประณีต โดยใส่ใจรายละเอียดของทุกองค์ประกอบ'
         }
       },
       {
         id: 20, actNo: 3,
         scene: 'The Awakening',
         image: 'images/questions/q-19.png?v=2',
-        text: 'เมื่อถึงเวลาต้องแยกย้ายกับเพื่อน คุณจะทำอะไร?',
+        text: 'เสียงของแม่เริ่มเล็ดลอดเข้ามาในความฝัน เพื่อนทุกคนกำลังจะจากไป คุณรู้ว่าความฝันนี้ใกล้จบลงแล้ว คุณจะทำอะไรเป็นสิ่งสุดท้ายก่อนแยกย้าย?',
         choices: {
-          A: 'เล่นเกมเล็ก ๆ ร่วมกันอีกครั้งและบันทึกคะแนนสุดท้ายเอาไว้',
-          B: 'ร้องเพลงที่เคยร้องด้วยกันเพื่อจดจำช่วงเวลานี้',
-          C: 'ถ่ายภาพคู่กับเพื่อนและตุ๊กตาทุกตัวไว้เป็นที่ระลึก',
-          D: 'บอกเพื่อนว่าดีใจที่ได้เล่นด้วยกันและอยากกลับมาเจอกันอีก'
+          A: 'ชวนเพื่อนออกไปทำกิจกรรมสนุก ๆ ด้วยกันอีกครั้งก่อนแยกย้าย',
+          B: 'สร้างเรื่องราวหรือฉากจบที่น่าจดจำให้กับการเล่นในวันนี้',
+          C: 'เล่นเกมเล็ก ๆ ร่วมกันอีกครั้งและบันทึกคะแนนสุดท้ายเอาไว้',
+          D: 'ร้องเพลงที่เคยร้องด้วยกันเพื่อจดจำช่วงเวลานี้'
         }
       },
       {
         id: 21, actNo: 3,
         scene: 'The Awakening',
         image: 'images/questions/q-21.png?v=2',
-        text: 'หากตุ๊กตาตัวโปรดขยับได้เล็กน้อยหลังจากคุณตื่นขึ้นมา คุณจะทำอย่างไร?',
+        text: 'คุณจะทำอย่างไรกับตุ๊กตาที่ดูเหมือนว่าขยับ?',
         choices: {
-          A: 'ถ่ายภาพหรือเขียนบันทึกช่วงเวลานี้ไว้ เพื่อเก็บเป็นความทรงจำอีกหนึ่งเรื่อง',
-          B: 'หยิบตุ๊กตาขึ้นมากอดและยิ้มให้ เพราะรู้สึกเหมือนได้พบเพื่อนเก่าอีกครั้ง',
-          C: 'สังเกตตำแหน่งและรายละเอียดของตุ๊กตาอย่างใกล้ชิด เพื่อดูว่ามันเปลี่ยนไปอย่างไร',
-          D: 'ทดลองสัมผัสตุ๊กตาอีกครั้งเพื่อค้นหาว่ามันจะขยับได้อย่างไร'
+          A: 'จินตนาการว่าตุ๊กตากำลังส่งสัญญาณหรือพยายามเล่าเรื่องบางอย่างให้ฟัง',
+          B: 'ลองใช้เครื่องเล่นเกมหรือเทคโนโลยีเพื่อค้นหาว่ามีอะไรเชื่อมโยงกับเหตุการณ์นี้หรือไม่',
+          C: 'นึกถึงเพลงหรือเสียงประกอบที่อาจเข้ากับเหตุการณ์แปลกประหลาดนี้',
+          D: 'ถ่ายภาพหรือเขียนบันทึกช่วงเวลานี้ไว้ เพื่อเก็บเป็นความทรงจำอีกหนึ่งเรื่อง'
         }
       }
     ];
@@ -2267,8 +2305,8 @@
         name: 'Hugs of Memories',
         subtitle: 'อ้อมกอดแห่งความทรงจำ',
         image: 'images/room-H.png',
-        color: '#D62828',
-        wash: '#FDECEC',
+        color: '#d62828',
+        wash: 'rgba(214, 40, 40, 0.14)',
         traits: ['อบอุ่น', 'รักความสบายใจ'],
         personality: 'คุณให้ความสำคัญกับความสบายใจและความผูกพัน คุณยังคงเก็บมุมอ่อนโยนของตัวเองไว้เสมอ คนใกล้ตัวจึงสบายใจเมื่อได้อยู่กับคุณ',
         meaning: 'ห้องนี้รวมตุ๊กตาคู่ใจและหมอนใบเก่าจากวัยเด็ก ของเหล่านี้ช่วยปลอบใจคุณได้เสมอในวันที่เหนื่อย'
@@ -2278,8 +2316,8 @@
         name: 'Tiny Treasures',
         subtitle: 'ของล้ำค่าแห่งจิตใจ',
         image: 'images/room-T.png',
-        color: '#EC6408',
-        wash: '#FFF1E6',
+        color: '#e67a26',
+        wash: 'rgba(230, 122, 38, 0.15)',
         traits: ['ช่างสังเกต', 'มีโลกส่วนตัว'],
         personality: 'คุณสังเกตเห็นรายละเอียดเล็ก ๆ ที่คนอื่นมองข้าม คุณมีรสนิยมชัดเจนและชอบจัดพื้นที่ของตัวเองให้เข้าที่',
         meaning: 'ห้องนี้รวมตุ๊กตา โมเดล และของจิ๋วที่เก็บสะสมไว้ ของชิ้นเล็กแต่ละชิ้นมีความหมายในตัวมันเอง'
@@ -2289,8 +2327,8 @@
         name: 'Adventures in Childhood',
         subtitle: 'ผจญภัยในโลกวัยเยาว์',
         image: 'images/room-A.png',
-        color: '#E09B00',
-        wash: '#FFF7DF',
+        color: '#e5a91e',
+        wash: 'rgba(229, 169, 30, 0.17)',
         traits: ['รักอิสระ', 'ชอบลงมือทำ'],
         personality: 'คุณอยากลองสิ่งใหม่อยู่เสมอ คุณเรียนรู้ได้ดีเมื่อได้ลงมือทำจริง และมักชวนคนรอบตัวออกมาทำกิจกรรมด้วยกัน',
         meaning: 'ห้องนี้เล่าถึงการละเล่นกลางแจ้งและสนามเด็กเล่นตอนเย็น ช่วงเวลาที่ได้วิ่งเล่นกับเพื่อนอย่างเต็มที่'
@@ -2300,8 +2338,8 @@
         name: 'Moods with Toys',
         subtitle: 'เรื่องเล่าจากของเล่น',
         image: 'images/room-M.png',
-        color: '#28A72B',
-        wash: '#EAF9E8',
+        color: '#2d9b34',
+        wash: 'rgba(45, 155, 52, 0.14)',
         traits: ['ช่างคิด', 'ชอบลองผิดลองถูก'],
         personality: 'คุณชอบรื้อ ประกอบ และดัดแปลงของรอบตัวในแบบของตัวเอง เวลาเจอปัญหา คุณมักลองวิธีใหม่ที่ต่างจากเดิม',
         meaning: 'ห้องนี้เต็มไปด้วยรูบิค เลโก้ และของเล่นประกอบ ของเล่นเหล่านี้เป็นจุดเริ่มต้นของความคิดสร้างสรรค์ในวันนี้'
@@ -2311,8 +2349,8 @@
         name: 'Enjoy the Pixels',
         subtitle: 'ผ่านเลนส์โลกจำลอง',
         image: 'images/room-P.png',
-        color: '#1E6CF0',
-        wash: '#E9F4FF',
+        color: '#1d63b8',
+        wash: 'rgba(29, 99, 184, 0.14)',
         traits: ['วางแผนเก่ง', 'โฟกัสดี'],
         personality: 'คุณคิดไวและชอบวางแผนก่อนลงมือทำ เมื่อสนใจเรื่องไหน คุณจะตั้งใจทำจนกว่าจะผ่านไปได้',
         meaning: 'ห้องนี้เก็บความทรงจำจากเครื่องเล่นเกมและหน้าจอคอมพิวเตอร์ ทุกครั้งที่เล่นพลาด คุณกลับมาเริ่มใหม่ให้ดีกว่าเดิมได้'
@@ -2322,8 +2360,8 @@
         name: 'Travel Through Tunes',
         subtitle: 'ท่วงทำนองที่กล่าวขาน',
         image: 'images/room-R.png',
-        color: '#A41CDF',
-        wash: '#F6E9FF',
+        color: '#7b2cbf',
+        wash: 'rgba(123, 44, 191, 0.14)',
         traits: ['ละเอียดอ่อน', 'อินกับเรื่องเล่า'],
         personality: 'ความทรงจำของคุณมักผูกกับเพลงและเรื่องเล่า คุณรับรู้ความรู้สึกของคนอื่นได้ดี และจำรายละเอียดของวันธรรมดาได้แม่น',
         meaning: 'ห้องนี้รวมแผ่นซีดี เพลง และหนังจากวัยเด็ก ทำนองเก่า ๆ มักพาความทรงจำในวันนั้นกลับมาได้ทันที'
@@ -2333,8 +2371,8 @@
         name: 'Soon to Be Yesterday',
         subtitle: 'ก่อนวันวานจะผ่านพ้น',
         image: 'images/room-Y.png',
-        color: '#F02E6E',
-        wash: '#FFEBF2',
+        color: '#e03567',
+        wash: 'rgba(224, 53, 103, 0.14)',
         traits: ['ช่างจดจำ', 'เป็นตัวของตัวเอง'],
         personality: 'คุณชอบเก็บบันทึกช่วงเวลาสำคัญและจำเรื่องราวที่ผ่านมาได้ดี คุณมีสไตล์ชัดเจนและยอมรับทุกช่วงวัยที่ผ่านมาของตัวเอง',
         meaning: 'ห้องนี้จัดแสดงรูปถ่ายและเสื้อผ้าในวัยเด็ก เพื่อเก็บช่วงเวลาวันนี้ไว้ก่อนจะกลายเป็นเมื่อวาน'
@@ -2549,202 +2587,212 @@
       }
     });
 
-    // ประมวลผลคะแนน 7 ห้อง -> แสดงห้องที่ชนะ 1 ห้อง
+    // ประมวลผลคะแนน 7 ห้อง -> แสดงห้องที่ชนะ 1 ห้อง (กรณีคะแนนเท่ากัน ตัดสินด้วยข้อล่าสุดที่เลือก)
     function processResult() {
       const scores = { H: 0, T: 0, A: 0, M: 0, P: 0, R: 0, Y: 0 };
+      const lastHit = { H: 0, T: 0, A: 0, M: 0, P: 0, R: 0, Y: 0 };
       for (const [qId, chosenLetter] of Object.entries(userAnswers)) {
         const roomCode = scoringKey[qId]?.[chosenLetter];
         if (roomCode && Object.prototype.hasOwnProperty.call(scores, roomCode)) {
           scores[roomCode] += 1;
+          const qNum = Number(qId);
+          if (qNum > lastHit[roomCode]) {
+            lastHit[roomCode] = qNum;
+          }
         }
       }
 
       let winnerCode = priorityOrder[0];
       let highestScore = -1;
+      let latestHit = -1;
       for (const code of priorityOrder) {
-        if (scores[code] > highestScore) {
-          highestScore = scores[code];
-          winnerCode = code;
+          if (
+            scores[code] > highestScore ||
+            (scores[code] === highestScore && lastHit[code] > latestHit)
+          ) {
+            highestScore = scores[code];
+            latestHit = lastHit[code];
+            winnerCode = code;
+          }
         }
+
+        currentResult = roomResults[winnerCode];
+        generatedStoryDataUrl = null;
+        generatedStoryBlob = null;
+
+        switchScreen('loading');
+
+        setTimeout(() => {
+          document.documentElement.style.setProperty('--room-color', currentResult.color);
+          document.documentElement.style.setProperty('--room-wash', currentResult.wash);
+
+          switchScreen('result', () => {
+            document.getElementById('resZoneText').textContent = `Zone ${currentResult.zoneNo}`;
+            document.getElementById('resRoomName').textContent = currentResult.name;
+            document.getElementById('resRoomSub').textContent = currentResult.subtitle;
+            document.getElementById('resPersonality').textContent = currentResult.personality;
+            document.getElementById('resMeaning').textContent = currentResult.meaning;
+            setSafeImage(
+              document.getElementById('resImg'),
+              currentResult.image,
+              currentResult.name,
+              currentResult.subtitle,
+              currentResult.color
+            );
+
+            document.getElementById('resTraits').innerHTML = currentResult.traits
+              .map(t => `<span class="trait-pill">${t}</span>`)
+              .join('');
+
+            populateStoryTemplate(currentResult);
+          });
+        }, 1150);
       }
 
-      currentResult = roomResults[winnerCode];
-      generatedStoryDataUrl = null;
-      generatedStoryBlob = null;
+      function populateStoryTemplate(res) {
+        const exportNode = document.getElementById('storyExportNode');
+        exportNode.style.setProperty('--room-color', res.color);
+        exportNode.style.setProperty('--room-wash', res.wash);
 
-      switchScreen('loading');
+        document.getElementById('stZoneText').textContent = `Zone ${res.zoneNo}`;
+        document.getElementById('stCardNo').textContent = `NO. ${res.zoneNo} / 07`;
+        document.getElementById('stTitleEn').textContent = res.name;
+        document.getElementById('stTitleTh').textContent = res.subtitle;
+        document.getElementById('stPersonality').textContent = res.personality;
+        document.getElementById('stMeaning').textContent = res.meaning;
+        document.getElementById('stTags').innerHTML = res.traits
+          .map(t => `<span class="st-tag">${t}</span>`)
+          .join('');
 
-      setTimeout(() => {
-        document.documentElement.style.setProperty('--room-color', currentResult.color);
-        document.documentElement.style.setProperty('--room-wash', currentResult.wash);
-
-        switchScreen('result', () => {
-          document.getElementById('resZoneText').textContent = `Zone ${currentResult.zoneNo}`;
-          document.getElementById('resRoomName').textContent = currentResult.name;
-          document.getElementById('resRoomSub').textContent = currentResult.subtitle;
-          document.getElementById('resPersonality').textContent = currentResult.personality;
-          document.getElementById('resMeaning').textContent = currentResult.meaning;
-          setSafeImage(
-            document.getElementById('resImg'),
-            currentResult.image,
-            currentResult.name,
-            currentResult.subtitle,
-            currentResult.color
-          );
-
-          document.getElementById('resTraits').innerHTML = currentResult.traits
-            .map(t => `<span class="trait-pill">${t}</span>`)
-            .join('');
-
-          populateStoryTemplate(currentResult);
-        });
-      }, 1150);
-    }
-
-    function populateStoryTemplate(res) {
-      const exportNode = document.getElementById('storyExportNode');
-      exportNode.style.setProperty('--room-color', res.color);
-      exportNode.style.setProperty('--room-wash', res.wash);
-
-      document.getElementById('stZoneText').textContent = `Zone ${res.zoneNo}`;
-      document.getElementById('stCardNo').textContent = `NO. ${res.zoneNo} / 07`;
-      document.getElementById('stTitleEn').textContent = res.name;
-      document.getElementById('stTitleTh').textContent = res.subtitle;
-      document.getElementById('stPersonality').textContent = res.personality;
-      document.getElementById('stMeaning').textContent = res.meaning;
-      document.getElementById('stTags').innerHTML = res.traits
-        .map(t => `<span class="st-tag">${t}</span>`)
-        .join('');
-
-      document.getElementById('stPhoto').style.backgroundImage = `url("${res.image}")`;
-    }
-
-    /* =====================================================
-       6. EXPORT การ์ดสตอรี่ 9:16
-    ===================================================== */
-    const storyModal = document.getElementById('storyModal');
-    const storyPreviewImg = document.getElementById('storyPreviewImg');
-    const btnShareStory = document.getElementById('btnShareStory');
-
-    document.getElementById('btnGenerateStory').addEventListener('click', async () => {
-      const btn = document.getElementById('btnGenerateStory');
-      btn.textContent = 'กำลังจัดทำการ์ด...';
-      btn.disabled = true;
-
-      try {
-        if (document.fonts && document.fonts.ready) {
-          await document.fonts.ready;
-        }
-
-        // รอให้รูปประจำห้องโหลดเสร็จก่อนแคปภาพ
-        await new Promise(resolve => {
-          const preload = new Image();
-          preload.onload = resolve;
-          preload.onerror = resolve;
-          preload.src = currentResult.image;
-        });
-
-        const node = document.getElementById('storyExportNode');
-        const canvas = await html2canvas(node, {
-          scale: 2,
-          width: 540,
-          height: 960,
-          backgroundColor: currentResult.color,
-          useCORS: true,
-          logging: false
-        });
-
-        generatedStoryDataUrl = canvas.toDataURL('image/png');
-        storyPreviewImg.src = generatedStoryDataUrl;
-
-        generatedStoryBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-        const fileName = `inner-child-29-zone-${currentResult.zoneNo}.png`;
-        const shareFile = generatedStoryBlob ? new File([generatedStoryBlob], fileName, { type: 'image/png' }) : null;
-
-        if (shareFile && navigator.canShare && navigator.canShare({ files: [shareFile] })) {
-          btnShareStory.style.display = 'inline-flex';
-        } else {
-          btnShareStory.style.display = 'none';
-        }
-
-        storyModal.classList.add('open');
-      } catch (err) {
-        alert('ยังสร้างรูปไม่สำเร็จ ลองกดใหม่อีกครั้งนะครับ');
-        console.error(err);
-      } finally {
-        btn.textContent = 'บันทึกการ์ดลงสตอรี่';
-        btn.disabled = false;
+        document.getElementById('stPhoto').style.backgroundImage = `url("${res.image}")`;
       }
-    });
 
-    document.getElementById('btnDownloadStory').addEventListener('click', () => {
-      if (!generatedStoryDataUrl || !currentResult) return;
-      const link = document.createElement('a');
-      link.download = `inner-child-29-zone-${currentResult.zoneNo}.png`;
-      link.href = generatedStoryDataUrl;
-      link.click();
-    });
+      /* =====================================================
+         6. EXPORT การ์ดสตอรี่ 9:16
+      ===================================================== */
+      const storyModal = document.getElementById('storyModal');
+      const storyPreviewImg = document.getElementById('storyPreviewImg');
+      const btnShareStory = document.getElementById('btnShareStory');
 
-    btnShareStory.addEventListener('click', async () => {
-      if (!generatedStoryBlob || !currentResult) return;
-      const file = new File(
-        [generatedStoryBlob],
-        `inner-child-29-zone-${currentResult.zoneNo}.png`,
-        { type: 'image/png' }
-      );
-      try {
-        await navigator.share({
-          files: [file],
-          title: `INNER CHILD 29, ${currentResult.name}`,
-          text: `ห้องของคุณคือ ${currentResult.name} จากนิทรรศการ INNER CHILD 29`
+      document.getElementById('btnGenerateStory').addEventListener('click', async () => {
+        const btn = document.getElementById('btnGenerateStory');
+        btn.textContent = 'กำลังจัดทำการ์ด...';
+        btn.disabled = true;
+
+        try {
+          if (document.fonts && document.fonts.ready) {
+            await document.fonts.ready;
+          }
+
+          // รอให้รูปประจำห้องโหลดเสร็จก่อนแคปภาพ
+          await new Promise(resolve => {
+            const preload = new Image();
+            preload.onload = resolve;
+            preload.onerror = resolve;
+            preload.src = currentResult.image;
+          });
+
+          const node = document.getElementById('storyExportNode');
+          const canvas = await html2canvas(node, {
+            scale: 2,
+            width: 540,
+            height: 960,
+            backgroundColor: currentResult.color,
+            useCORS: true,
+            logging: false
+          });
+
+          generatedStoryDataUrl = canvas.toDataURL('image/png');
+          storyPreviewImg.src = generatedStoryDataUrl;
+
+          generatedStoryBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+          const fileName = `inner-child-29-zone-${currentResult.zoneNo}.png`;
+          const shareFile = generatedStoryBlob ? new File([generatedStoryBlob], fileName, { type: 'image/png' }) : null;
+
+          if (shareFile && navigator.canShare && navigator.canShare({ files: [shareFile] })) {
+            btnShareStory.style.display = 'inline-flex';
+          } else {
+            btnShareStory.style.display = 'none';
+          }
+
+          storyModal.classList.add('open');
+        } catch (err) {
+          alert('ยังสร้างรูปไม่สำเร็จ ลองกดใหม่อีกครั้งนะครับ');
+          console.error(err);
+        } finally {
+          btn.textContent = 'บันทึกการ์ดลงสตอรี่';
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('btnDownloadStory').addEventListener('click', () => {
+        if (!generatedStoryDataUrl || !currentResult) return;
+        const link = document.createElement('a');
+        link.download = `inner-child-29-zone-${currentResult.zoneNo}.png`;
+        link.href = generatedStoryDataUrl;
+        link.click();
+      });
+
+      btnShareStory.addEventListener('click', async () => {
+        if (!generatedStoryBlob || !currentResult) return;
+        const file = new File(
+          [generatedStoryBlob],
+          `inner-child-29-zone-${currentResult.zoneNo}.png`,
+          { type: 'image/png' }
+        );
+        try {
+          await navigator.share({
+            files: [file],
+            title: `INNER CHILD 29, ${currentResult.name}`,
+            text: `ห้องของคุณคือ ${currentResult.name} จากนิทรรศการ INNER CHILD 29`
+          });
+        } catch (e) { }
+      });
+
+      document.getElementById('btnCloseModal').addEventListener('click', () => {
+        storyModal.classList.remove('open');
+      });
+      storyModal.addEventListener('click', (e) => {
+        if (e.target === storyModal) storyModal.classList.remove('open');
+      });
+
+      const exhibitionModal = document.getElementById('exhibitionModal');
+      document.querySelectorAll('[data-exhibition-soon]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          navLinks.classList.remove('open');
+          exhibitionModal.classList.add('open');
         });
-      } catch (e) { }
-    });
+      });
+      document.getElementById('btnCloseSoonModal').addEventListener('click', () => {
+        exhibitionModal.classList.remove('open');
+      });
+      exhibitionModal.addEventListener('click', (e) => {
+        if (e.target === exhibitionModal) exhibitionModal.classList.remove('open');
+      });
 
-    document.getElementById('btnCloseModal').addEventListener('click', () => {
-      storyModal.classList.remove('open');
-    });
-    storyModal.addEventListener('click', (e) => {
-      if (e.target === storyModal) storyModal.classList.remove('open');
-    });
-
-    const exhibitionModal = document.getElementById('exhibitionModal');
-    document.querySelectorAll('[data-exhibition-soon]').forEach((el) => {
-      el.addEventListener('click', (e) => {
+      document.getElementById('brandHome').addEventListener('click', (e) => {
         e.preventDefault();
         navLinks.classList.remove('open');
-        exhibitionModal.classList.add('open');
+        storyModal.classList.remove('open');
+        exhibitionModal.classList.remove('open');
+        applyActTheme(1);
+        if (currentScreenName === 'cover') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          switchScreen('cover');
+        }
       });
-    });
-    document.getElementById('btnCloseSoonModal').addEventListener('click', () => {
-      exhibitionModal.classList.remove('open');
-    });
-    exhibitionModal.addEventListener('click', (e) => {
-      if (e.target === exhibitionModal) exhibitionModal.classList.remove('open');
-    });
 
-    document.getElementById('brandHome').addEventListener('click', (e) => {
-      e.preventDefault();
-      navLinks.classList.remove('open');
-      storyModal.classList.remove('open');
-      exhibitionModal.classList.remove('open');
-      applyActTheme(1);
-      if (currentScreenName === 'cover') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
+      document.getElementById('btnRestart').addEventListener('click', () => {
+        activeStoryChapter = storyChapters.act1;
+        currentStoryIdx = 0;
+        currentQIdx = 0;
+        userAnswers = {};
+        currentResult = null;
+        applyActTheme(1);
         switchScreen('cover');
-      }
-    });
-
-    document.getElementById('btnRestart').addEventListener('click', () => {
-      activeStoryChapter = storyChapters.act1;
-      currentStoryIdx = 0;
-      currentQIdx = 0;
-      userAnswers = {};
-      currentResult = null;
-      applyActTheme(1);
-      switchScreen('cover');
-    });
+      });
   </script>
 </body>
 
